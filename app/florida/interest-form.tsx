@@ -149,7 +149,7 @@ export function InterestForm() {
 
       <label className={s.agree}>
         <input type="checkbox" name="agree" required disabled={sending} />
-        I love pickleball and will be a great addition to the group. Send me info!
+        I love pickleball and will be a great addition to the group. Send me the information and pricing.
       </label>
 
       {status === "error" && (
