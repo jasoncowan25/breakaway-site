@@ -258,7 +258,7 @@ const FAQ: { question: string; answer: string; withEmail?: boolean }[] = [
   {
     question: "Can I come for part of the week?",
     answer:
-      "Partial dates may open up later, but we expect to sell out with full-week bookings. For now, it's the full week.",
+      "Partial dates may open up later, but we expect to sell out with full-stay bookings. For now, everyone stays Sunday to Friday.",
   },
   {
     question: "Can I bring a friend or family member?",
@@ -284,7 +284,7 @@ const FAQ: { question: string; answer: string; withEmail?: boolean }[] = [
   {
     question: "Can I do my own thing outside of pickleball?",
     answer:
-      "Absolutely. Everyone stays at the resort for the full week, but your time off the court is yours. Make the most of the daily resort amenities that come with your room (beach chair, paddleboard or kayak rental, bikes, spa credit and more), keep playing or socialize with the group, or do whatever you want, whenever you want.",
+      "Absolutely. Everyone stays at the resort from Sunday to Friday, but your time off the court is yours. Make the most of the daily resort amenities that come with your room (beach chair, paddleboard or kayak rental, bikes, spa credit and more), keep playing or socialize with the group, or do whatever you want, whenever you want.",
   },
 ]
 
