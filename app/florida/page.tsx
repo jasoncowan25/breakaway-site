@@ -263,7 +263,7 @@ const FAQ: { question: string; answer: string; withEmail?: boolean }[] = [
   {
     question: "Can I bring a friend or family member?",
     answer:
-      "Yes. You're welcome to bring a spouse, friend or family member to stay in your room. The resort is kid friendly, so there's plenty for everyone while you're on court.",
+      "Yes. You're welcome to bring a spouse, friend or family member to stay in your room.",
   },
   {
     question: "Which airport should I fly into?",
