@@ -11,7 +11,7 @@ type Level = "intermediate" | "advanced"
 type Done = { firstName: string; email: string; level: Level }
 
 const LEVELS: { value: Level; name: string; note: string }[] = [
-  { value: "intermediate", name: "Intermediate", note: "Rated 3.25+ · 8 spots" },
+  { value: "intermediate", name: "Intermediate", note: "Rated 3.25+ · 16 spots" },
   { value: "advanced", name: "Advanced", note: "Rated 4.25+ · 8 spots" },
 ]
 

@@ -10,7 +10,7 @@ import s from "./florida.module.css"
 const canonical = "/florida"
 const TITLE = "Breakaway Florida 2027 | 5 Days Of Pickleball In Fort Lauderdale"
 const DESCRIPTION =
-  "Five days of pickleball at the Fort Lauderdale Marriott Harbor Beach Resort & Spa, March 22–26, 2027. 16 players split by level, pro training from Breakaway on 3 of 5 days. Register your interest for pricing."
+  "Five days of pickleball at the Fort Lauderdale Marriott Harbor Beach Resort & Spa, March 22–26, 2027. 24 players split by level, pro training from Breakaway on 3 of 5 days. Register your interest for pricing."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Breakaway Florida · March 22–26, 2027",
     description:
-      "Five days of pickleball at an oceanfront resort in Fort Lauderdale. 16 players, split by level, with pro training from Breakaway.",
+      "Five days of pickleball at an oceanfront resort in Fort Lauderdale. 24 players, split by level, with pro training from Breakaway.",
     url: canonical,
     images: [
       {
@@ -137,7 +137,7 @@ const P = {
 const FACTS = [
   { icon: P.calendar, label: "When", value: "March 22–26, 2027", note: "Monday to Thursday, plus optional Friday morning play" },
   { icon: P.pin, label: "Where", value: "Fort Lauderdale, Florida", note: "Marriott Harbor Beach Resort & Spa" },
-  { icon: P.users, label: "The Group", value: "16 Players", note: "8 advanced · 8 intermediate" },
+  { icon: P.users, label: "The Group", value: "24 Players", note: "16 intermediate · 8 advanced" },
   { icon: P.award, label: "The Format", value: "Mornings On Court", note: "Then more pickleball or free time, your call" },
 ]
 
@@ -180,7 +180,7 @@ const SCHEDULE = [
     icon: P.clock,
     time: "8:00 AM – 10:00 AM",
     title: "Intermediate Group",
-    body: "8 players. Game play, plus 1 hour of pro training from Breakaway on 3 of the 5 days.",
+    body: "16 players. Game play, plus 1 hour of pro training from Breakaway on 3 of the 5 days.",
   },
   {
     icon: P.clock,
@@ -233,8 +233,8 @@ const HOW = [
   },
   {
     icon: P.users,
-    title: "16 Spots, Split By Level",
-    body: "8 intermediate and 8 advanced players. Each group plays separately all week, so every game is at your level.",
+    title: "24 Spots, Split By Level",
+    body: "16 intermediate and 8 advanced players. Each group plays separately all week, so every game is at your level.",
   },
 ]
 
@@ -333,7 +333,7 @@ export default function FloridaPage() {
           <span className={s.badge}>Just Announced</span>
           <h1 className={s.h1}>Five Days Of Pickleball In Florida</h1>
           <p className={s.heroSub}>
-            An oceanfront resort with courts on site. A 16-player group split by level. Pro training from Breakaway on
+            An oceanfront resort with courts on site. A 24-player group split by level. Pro training from Breakaway on
             3 of the 5 days, and the rest is game time.
           </p>
           <div className={s.heroCtas}>
@@ -537,7 +537,7 @@ export default function FloridaPage() {
             <span className={s.registerEyebrow}>Breakaway Florida · March 22–26, 2027</span>
             <h2 className={s.registerTitle}>Register Your Interest, Get Pricing</h2>
             <p className={s.registerLead}>
-              Pick your level and we&apos;ll send pricing and next steps. 16 spots, and we expect them to go quickly.
+              Pick your level and we&apos;ll send pricing and next steps. 24 spots, and we expect them to go quickly.
             </p>
             <ul className={s.registerList}>
               {REGISTER_POINTS.map((point) => (
