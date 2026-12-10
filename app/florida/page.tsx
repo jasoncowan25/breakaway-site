@@ -135,7 +135,7 @@ const P = {
 /* ── Content ───────────────────────────────────────────────────── */
 
 const FACTS = [
-  { icon: P.calendar, label: "When", value: "March 22–26, 2027", note: "Monday to Friday, 5 days of play" },
+  { icon: P.calendar, label: "When", value: "March 22–26, 2027", note: "Monday to Thursday, plus optional Friday morning play" },
   { icon: P.pin, label: "Where", value: "Fort Lauderdale, Florida", note: "Marriott Harbor Beach Resort & Spa" },
   { icon: P.users, label: "The Group", value: "16 Players", note: "8 advanced · 8 intermediate" },
   { icon: P.award, label: "The Format", value: "Mornings On Court", note: "Then more pickleball or free time, your call" },
@@ -192,12 +192,12 @@ const SCHEDULE = [
   { icon: P.sun, time: "Rest Of The Day", title: "Enjoy The Stay", body: "Beach, pool, spa and dinner by the ocean." },
 ]
 
-const DAYS = [
-  ["Mon", "22"],
-  ["Tue", "23"],
-  ["Wed", "24"],
-  ["Thu", "25"],
-  ["Fri", "26"],
+const DAYS: { name: string; num: string; optional?: boolean }[] = [
+  { name: "Mon", num: "22" },
+  { name: "Tue", num: "23" },
+  { name: "Wed", num: "24" },
+  { name: "Thu", num: "25" },
+  { name: "Fri", num: "26", optional: true },
 ]
 
 const RESORT_FACTS = [
@@ -436,14 +436,18 @@ export default function FloridaPage() {
             </ol>
             <div className={s.stack12}>
               <ul className={s.days} aria-label="Days of play">
-                {DAYS.map(([name, num]) => (
-                  <li key={name} className={s.day}>
-                    <span className={s.dayName}>{name}</span>
-                    <span className={s.dayNum}>{num}</span>
+                {DAYS.map((d) => (
+                  <li key={d.name} className={d.optional ? `${s.day} ${s.dayOptional}` : s.day}>
+                    <span className={s.dayName}>{d.name}</span>
+                    <span className={s.dayNum}>{d.num}</span>
+                    {d.optional && <span className={s.dayTag}>Optional AM</span>}
                   </li>
                 ))}
               </ul>
-              <p className={s.daysNote}>Five days of play in March 2027. Pro training on 3 of them, games every day.</p>
+              <p className={s.daysNote}>
+                Play Monday to Thursday, plus optional morning play on Friday, March 26. Pro training on 3 days, games
+                every day.
+              </p>
             </div>
           </div>
         </div>
