@@ -230,7 +230,7 @@ const HOW = [
   {
     icon: P.bed,
     title: "Full Dates, With Or Without A Room",
-    body: "The group stay runs Sunday, March 21 to Friday, March 26. Staying somewhere else? You can register for the pickleball only. Partial dates aren't an option to start, since we expect this to fill up quickly.",
+    body: "The group stay runs Sunday, March 21 to Friday, March 26. Staying somewhere else? You can register for the pickleball only. Partial dates only work if we can fill your spot on the days you'd miss.",
   },
   {
     icon: P.users,
@@ -257,9 +257,10 @@ const FAQ: { question: string; answer: string; withEmail?: boolean }[] = [
       "As soon as you can. Spots will go quickly, so register your interest now and we'll follow up with pricing and next steps.",
   },
   {
-    question: "Can I come for part of the week?",
+    question: "Can I come for only some of the days?",
     answer:
-      "Partial dates may open up later, but we expect to sell out with full-stay bookings. For now, every registration covers the full dates.",
+      "Possibly. Every group needs full courts every day, so partial dates are only approved if we can find another player to take your spot on the days you'd miss. Register your interest, then email hello@breakawaypickleball.ca with the days you can make, and we'll let you know if it works.",
+    withEmail: true,
   },
   {
     question: "Can I bring a friend or family member?",
