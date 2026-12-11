@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd"
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo"
 
 import { InterestForm } from "./interest-form"
+import { ResortMap } from "./resort-map"
 import s from "./florida.module.css"
 
 const canonical = "/florida"
@@ -481,6 +482,7 @@ export default function FloridaPage() {
               </figure>
             ))}
           </div>
+          <ResortMap />
         </div>
       </section>
 
