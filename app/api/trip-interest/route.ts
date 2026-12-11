@@ -13,7 +13,7 @@ const API_BASE = (
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i
 const TRIPS = new Set(["florida-2027"])
-const LEVELS = new Set(["intermediate", "advanced"])
+const LEVELS = new Set(["intermediate", "intermediate_advanced", "advanced"])
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "")
 
@@ -43,6 +43,8 @@ export async function POST(req: NextRequest) {
   if (body.goodFit !== true) {
     return Response.json({ ok: false, error: "Please tick the box to continue" }, { status: 400 })
   }
+  // Staying elsewhere, pickleball only. Anything but true means a resort stay.
+  body.pickleballOnly = body.pickleballOnly === true
 
   const secret = process.env.TRIP_INTEREST_INTAKE_SECRET ?? process.env.CAMP_ALERTS_INTAKE_SECRET
   if (!secret) {

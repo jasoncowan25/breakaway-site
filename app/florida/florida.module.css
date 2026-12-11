@@ -1074,12 +1074,11 @@
 
 .levels {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .levelOption {
-  flex: 1 1 160px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1122,6 +1121,25 @@
 .levelNote {
   font-size: 13px;
   color: var(--body);
+}
+
+.stayOption {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--body);
+  cursor: pointer;
+}
+
+.stayOption input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  flex: none;
+  accent-color: var(--navy);
 }
 
 .row2 {

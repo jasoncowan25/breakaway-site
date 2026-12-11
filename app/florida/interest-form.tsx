@@ -7,13 +7,16 @@ import s from "./florida.module.css"
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]
 const EMAIL = "hello@breakawaypickleball.ca"
 
-type Level = "intermediate" | "advanced"
-type Done = { firstName: string; email: string; level: Level }
+type Level = "intermediate" | "intermediate_advanced" | "advanced"
+type Done = { firstName: string; email: string; level: Level; pickleballOnly: boolean }
 
 const LEVELS: { value: Level; name: string; note: string }[] = [
-  { value: "intermediate", name: "Intermediate", note: "Rated 3.25+ · 16 spots" },
-  { value: "advanced", name: "Advanced", note: "Rated 4.25+ · 8 spots" },
+  { value: "intermediate", name: "Intermediate", note: "Rated 3.0–3.5 · 16 spots" },
+  { value: "intermediate_advanced", name: "Intermediate-Advanced", note: "Rated 3.75–4.25 · 8 spots" },
+  { value: "advanced", name: "Advanced", note: "Rated 4.5+ · 8 spots" },
 ]
+
+const LEVEL_NAMES = Object.fromEntries(LEVELS.map((l) => [l.value, l.name])) as Record<Level, string>
 
 export function InterestForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle")
@@ -45,10 +48,11 @@ export function InterestForm() {
     const level = get("level") as Level
     const firstName = get("firstName")
     const email = get("email")
+    const pickleballOnly = fd.get("pickleballOnly") === "on"
 
     // Bots fill every field; people never see this one.
     if (get("company")) {
-      setDone({ firstName, email, level })
+      setDone({ firstName, email, level, pickleballOnly })
       return
     }
 
@@ -65,6 +69,7 @@ export function InterestForm() {
           email,
           phone: get("phone"),
           goodFit: fd.get("agree") === "on",
+          pickleballOnly,
           source: utm.current.utm_source || "florida_page",
           utm: utm.current,
           referrer: referrer.current || null,
@@ -74,14 +79,14 @@ export function InterestForm() {
       if (!res.ok || !data?.ok) throw new Error("Request failed")
       form.reset()
       setStatus("idle")
-      setDone({ firstName, email, level })
+      setDone({ firstName, email, level, pickleballOnly })
     } catch {
       setStatus("error")
     }
   }
 
   if (done) {
-    const label = done.level === "advanced" ? "Advanced" : "Intermediate"
+    const label = LEVEL_NAMES[done.level] ?? "your"
     return (
       <div className={s.done} ref={doneRef} tabIndex={-1} role="status">
         <span className={s.doneIcon}>
@@ -92,7 +97,8 @@ export function InterestForm() {
         </span>
         <h3 className={s.doneTitle}>You&apos;re on the list.</h3>
         <p className={s.doneBody}>
-          Thanks{done.firstName ? `, ${done.firstName}` : ""}. We&apos;ll email pricing for the {label} group
+          Thanks{done.firstName ? `, ${done.firstName}` : ""}. We&apos;ll email{" "}
+          {done.pickleballOnly ? "pickleball-only pricing" : "pricing"} for the {label} group
           {done.email ? ` to ${done.email}` : ""} shortly.
         </p>
         <button type="button" className={s.again} onClick={() => setDone(null)}>
@@ -119,6 +125,12 @@ export function InterestForm() {
             </label>
           ))}
         </div>
+        <label className={s.stayOption}>
+          <input type="checkbox" name="pickleballOnly" />
+          <span>
+            I&apos;m staying elsewhere. Register me for the pickleball only.
+          </span>
+        </label>
       </fieldset>
 
       <div className={s.row2}>

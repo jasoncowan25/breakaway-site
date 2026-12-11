@@ -11,7 +11,7 @@ import s from "./florida.module.css"
 const canonical = "/florida"
 const TITLE = "Breakaway Florida 2027 | 5 Days Of Pickleball In Fort Lauderdale"
 const DESCRIPTION =
-  "Five days of pickleball at the Fort Lauderdale Marriott Harbor Beach Resort & Spa, March 22–26, 2027. 24 players split by level, pro training from Breakaway on 3 of 5 days. Register your interest for pricing."
+  "Five days of pickleball at the Fort Lauderdale Marriott Harbor Beach Resort & Spa, March 22–26, 2027. 32 players in three groups by level, pro training from Breakaway on 3 of 5 days. Register your interest for pricing."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Breakaway Florida · March 22–26, 2027",
     description:
-      "Five days of pickleball at an oceanfront resort in Fort Lauderdale. 24 players, split by level, with pro training from Breakaway.",
+      "Five days of pickleball at an oceanfront resort in Fort Lauderdale. 32 players in three groups by level, with pro training from Breakaway.",
     url: canonical,
     images: [
       {
@@ -138,7 +138,7 @@ const P = {
 const FACTS = [
   { icon: P.calendar, label: "When", value: "March 22–26, 2027", note: "Monday to Thursday, plus optional Friday morning play" },
   { icon: P.pin, label: "Where", value: "Fort Lauderdale, Florida", note: "Marriott Harbor Beach Resort & Spa" },
-  { icon: P.users, label: "The Group", value: "24 Players", note: "16 intermediate · 8 advanced" },
+  { icon: P.users, label: "The Group", value: "32 Players", note: "Three groups, split by level" },
   { icon: P.award, label: "The Format", value: "Mornings On Court", note: "Then more pickleball or free time, your call" },
 ]
 
@@ -156,12 +156,12 @@ const INCLUDED = [
   {
     icon: P.activity,
     title: "Daily Game Play By Level",
-    body: "Two hours on court every morning. Intermediate and advanced play separately, and most of the week is game play.",
+    body: "Two hours on court every morning. Each of the three groups plays separately, and most of the week is game play.",
   },
   {
     icon: P.sun,
-    title: "Optional Afternoon Games",
-    body: "Want more court time? Games after lunch for anyone who wants them. Or head for the beach.",
+    title: "Optional Afternoon Court Time",
+    body: "Want more court time? Extra court reservations are available after lunch. Or head for the beach.",
   },
 ]
 
@@ -181,15 +181,15 @@ const SCHEDULE = [
     icon: P.clock,
     time: "8:00 AM – 10:00 AM",
     title: "Intermediate Group",
-    body: "16 players. Game play, plus 1 hour of pro training from Breakaway on 3 of the 5 days.",
+    body: "16 players, rated 3.0–3.5. Game play, plus 1 hour of pro training from Breakaway on 3 of the 5 days.",
   },
   {
     icon: P.clock,
     time: "10:00 AM – 12:00 PM",
-    title: "Advanced Group",
-    body: "8 players. Game play, plus 1 hour of pro training from Breakaway on 3 of the 5 days.",
+    title: "Intermediate-Advanced & Advanced Groups",
+    body: "Two separate groups of 8 players. Game play, plus 1 hour of pro training from Breakaway on 3 of the 5 days.",
   },
-  { icon: P.users, time: "After Lunch", title: "Optional Games", body: "More court time for anyone who wants it." },
+  { icon: P.users, time: "After Lunch", title: "Optional Court Time", body: "Additional court reservations are available for anyone who wants more play." },
   { icon: P.sun, time: "Rest Of The Day", title: "Enjoy The Stay", body: "Beach, pool, spa and dinner by the ocean." },
 ]
 
@@ -229,13 +229,13 @@ const HOW = [
   },
   {
     icon: P.bed,
-    title: "Full Dates, At The Resort",
-    body: "We expect this to fill up quickly, so to start, staying outside the hotel or joining for partial dates isn't an option. The group stay runs Sunday, March 21 to Friday, March 26.",
+    title: "Full Dates, With Or Without A Room",
+    body: "The group stay runs Sunday, March 21 to Friday, March 26. Staying somewhere else? You can register for the pickleball only. Partial dates aren't an option to start, since we expect this to fill up quickly.",
   },
   {
     icon: P.users,
-    title: "24 Spots, Split By Level",
-    body: "16 intermediate and 8 advanced players. Each group plays separately all week, so every game is at your level.",
+    title: "32 Spots, Three Groups By Level",
+    body: "16 intermediate, 8 intermediate-advanced and 8 advanced players. Each group plays separately all week, so every game is at your level.",
   },
 ]
 
@@ -247,9 +247,9 @@ const FAQ: { question: string; answer: string; withEmail?: boolean }[] = [
     answer: "Yes. Sharing a room with another player cuts your room cost in half.",
   },
   {
-    question: "How do I know if I'm intermediate or advanced?",
+    question: "How do I know which group is right for me?",
     answer:
-      "The intermediate group is for players rated 3.25 and up. The advanced group is for players rated 4.25 and up.",
+      "Intermediate is for players rated 3.0 to 3.5, Intermediate-Advanced is for 3.75 to 4.25, and Advanced is for 4.5 and up.",
   },
   {
     question: "When do I need to register by?",
@@ -259,7 +259,7 @@ const FAQ: { question: string; answer: string; withEmail?: boolean }[] = [
   {
     question: "Can I come for part of the week?",
     answer:
-      "Partial dates may open up later, but we expect to sell out with full-stay bookings. For now, everyone stays Sunday to Friday.",
+      "Partial dates may open up later, but we expect to sell out with full-stay bookings. For now, every registration covers the full dates.",
   },
   {
     question: "Can I bring a friend or family member?",
@@ -279,13 +279,12 @@ const FAQ: { question: string; answer: string; withEmail?: boolean }[] = [
   {
     question: "Can I stay somewhere else and come just for the pickleball?",
     answer:
-      "Not at this time. Court access is limited to players staying at the resort. If you have a special situation, contact us at hello@breakawaypickleball.ca and we'll see what we can do.",
-    withEmail: true,
+      "Yes. You can register for the pickleball only and book your own place to stay. Tick “I'm staying elsewhere” on the registration form and we'll send you pickleball-only pricing.",
   },
   {
     question: "Can I do my own thing outside of pickleball?",
     answer:
-      "Absolutely. Everyone stays at the resort from Sunday to Friday, but your time off the court is yours. Make the most of the daily resort amenities that come with your room (beach chair, paddleboard or kayak rental, bikes, spa credit and more), keep playing or socialize with the group, or do whatever you want, whenever you want.",
+      "Absolutely. Your time off the court is yours. If you're staying at the resort, make the most of the daily resort amenities that come with your room (beach chair, paddleboard or kayak rental, bikes, spa credit and more). Keep playing, socialize with the group, or do whatever you want, whenever you want.",
   },
 ]
 
@@ -334,7 +333,7 @@ export default function FloridaPage() {
           <span className={s.badge}>Just Announced</span>
           <h1 className={s.h1}>Five Days Of Pickleball In Florida</h1>
           <p className={s.heroSub}>
-            An oceanfront resort with courts on site. A 24-player group split by level. Pro training from Breakaway on
+            An oceanfront resort with courts on site. A 32-player group split into three levels. Pro training from Breakaway on
             3 of the 5 days, and the rest is game time.
           </p>
           <div className={s.heroCtas}>
@@ -539,7 +538,7 @@ export default function FloridaPage() {
             <span className={s.registerEyebrow}>Breakaway Florida · March 22–26, 2027</span>
             <h2 className={s.registerTitle}>Register Your Interest, Get Pricing</h2>
             <p className={s.registerLead}>
-              Pick your level and we&apos;ll send pricing and next steps. 24 spots, and we expect them to go quickly.
+              Pick your level and we&apos;ll send pricing and next steps. 32 spots, and we expect them to go quickly.
             </p>
             <ul className={s.registerList}>
               {REGISTER_POINTS.map((point) => (
