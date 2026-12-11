@@ -26,15 +26,20 @@ export const metadata: Metadata = {
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   generator: "v0.app",
+  // BP monogram icon set — regenerate with `bash scripts/favicons/generate.sh`.
+  // Google Search picks a square favicon in a multiple of 48px from these links.
   icons: {
     icon: [
-      { url: "/favicon-192x192.png", type: "image/png", sizes: "192x192" },
-      { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon-192x192.png", type: "image/png", sizes: "192x192" },
     ],
     shortcut: "/favicon.ico",
-    apple: "/favicon-192x192.png",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  appleWebApp: { title: "Breakaway" },
   openGraph: {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
