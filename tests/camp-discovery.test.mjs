@@ -18,24 +18,24 @@ test("publishes the approved captions and promotional badges for featured Toront
   const featured = STATIC_PUBLIC_CAMP_CARDS.filter((camp) => featuredIds.includes(camp.id))
 
   assert.deepEqual(
-    featured.map(({ id, date, badges, availabilityLabel }) => ({
+    featured.map(({ id, date, badges, totalSpots }) => ({
       id,
       date,
       badges,
-      availabilityLabel,
+      totalSpots,
     })),
     [
       {
         id: "toronto-intermediate-intensive-sep-12-2026-3",
         date: "September 12-13, 2026",
         badges: [],
-        availabilityLabel: "Only 16 Spots",
+        totalSpots: 16,
       },
       {
         id: "toronto-intermediate-intensive-oct-24-2026",
         date: "October 24-25, 2026",
         badges: [],
-        availabilityLabel: "Only 16 Spots",
+        totalSpots: 16,
       },
     ],
   )

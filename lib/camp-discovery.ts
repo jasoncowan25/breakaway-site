@@ -19,8 +19,8 @@ export type PublicCampCard = {
   link: string
   imageEnhanced: boolean
   soldOut: boolean
-  spotsRemaining?: number
-  availabilityLabel?: string
+  /** Total camp capacity, shown as "Only X spots". Never the spots left (see lib/spots-label.ts). */
+  totalSpots?: number
   buttonText: string
 }
 
@@ -107,7 +107,7 @@ export const STATIC_PUBLIC_CAMP_CARDS: PublicCampCard[] = [
     link: "/pickleball-camps/toronto-intermediate-intensive-sep-12-2026-3",
     imageEnhanced: false,
     soldOut: false,
-    availabilityLabel: "Only 16 Spots",
+    totalSpots: 16,
     buttonText: "Learn More",
   },
   {
@@ -127,7 +127,7 @@ export const STATIC_PUBLIC_CAMP_CARDS: PublicCampCard[] = [
     link: "/pickleball-camps/toronto-intermediate-intensive-oct-24-2026",
     imageEnhanced: false,
     soldOut: false,
-    availabilityLabel: "Only 16 Spots",
+    totalSpots: 16,
     buttonText: "Learn More",
   },
 ]

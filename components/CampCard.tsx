@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { MapPin, Calendar, Palmtree } from "lucide-react"
 import Image from "next/image"
+import { totalSpotsLabel } from "@/lib/spots-label"
 
 interface CampCardProps {
   id: string
@@ -19,15 +20,15 @@ interface CampCardProps {
   buttonText?: string // Added buttonText prop to customize Book Camp button
   imageEnhanced?: boolean // Apply CSS filters to enhance image colors
   compact?: boolean // Simplified card format for recaps - no price, location, coach
-  spotsRemaining?: number // Number of spots remaining for availability display
-  availabilityLabel?: string // Fixed promotional availability copy
+  totalSpots?: number // Total camp capacity, shown as "Only X spots". Never pass spots left — see lib/spots-label.ts
   isLoadingAvailability?: boolean // Show skeleton while loading availability
   soldOut?: boolean // Whether the camp is sold out
 }
 
-export function CampCard({ id, title, date, location, price, priceNote, image, badges, coach, link, buttonText, imageEnhanced, compact, spotsRemaining, availabilityLabel, isLoadingAvailability, soldOut }: CampCardProps) {
+export function CampCard({ id, title, date, location, price, priceNote, image, badges, coach, link, buttonText, imageEnhanced, compact, totalSpots, isLoadingAvailability, soldOut }: CampCardProps) {
   const campLink = link || `/pickleball-camps/${id}`
-  const showAvailability = availabilityLabel !== undefined || spotsRemaining !== undefined || isLoadingAvailability
+  const spotsLabel = totalSpotsLabel(totalSpots)
+  const showAvailability = spotsLabel !== undefined || isLoadingAvailability
   const visibleBadges = badges?.filter((badge) =>
     badge.text !== "4 Players Max" &&
     !badge.text.includes("Spots Left") &&
@@ -67,22 +68,15 @@ export function CampCard({ id, title, date, location, price, priceNote, image, b
 
             {showAvailability && (
               <div>
-                {availabilityLabel ? (
-                  <Badge variant="outline" className="text-xs bg-white/90 border-border text-foreground">
-                    {availabilityLabel}
-                  </Badge>
-                ) : isLoadingAvailability ? (
+                {isLoadingAvailability ? (
                   <Skeleton className="h-5 w-20" />
                 ) : soldOut ? (
                   <Badge variant="destructive" className="text-xs bg-red-600 text-white">
                     Sold Out
                   </Badge>
-                ) : spotsRemaining !== undefined ? (
-                  <Badge 
-                    variant="outline" 
-                    className={`text-xs bg-white/90 ${spotsRemaining <= 2 ? "border-orange-500 text-orange-600" : "border-border text-foreground"}`}
-                  >
-                    Only {spotsRemaining} {spotsRemaining === 1 ? "spot" : "spots"}
+                ) : spotsLabel ? (
+                  <Badge variant="outline" className="text-xs bg-white/90 border-border text-foreground">
+                    {spotsLabel}
                   </Badge>
                 ) : null}
               </div>

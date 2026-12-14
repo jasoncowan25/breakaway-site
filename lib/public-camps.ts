@@ -520,7 +520,8 @@ function publicCampToCard(camp: PublicCamp): PublicCampCard {
     link: `/pickleball-camps/${camp.slug}`,
     imageEnhanced: false,
     soldOut: camp.isSoldOut,
-    spotsRemaining: camp.isSoldOut ? undefined : camp.spotsLeft,
+    // Always the total capacity, never spots left (lib/spots-label.ts).
+    totalSpots: camp.isSoldOut ? undefined : camp.capacity,
     buttonText: "Learn More",
   }
 }
@@ -929,7 +930,8 @@ function publicCampRowToCard(
     link: `/pickleball-camps/${canonicalCampSlug(row.slug, row.id)}`,
     imageEnhanced: false,
     soldOut,
-    spotsRemaining: soldOut ? undefined : (hasDayAvailability ? Math.max(...(offer?.days.filter(day => day.available).map(day => day.remaining ?? capacity) ?? [])) : apiCamp?.spotsLeft ?? spotsLeft),
+    // Always the total capacity, never spots left (lib/spots-label.ts).
+    totalSpots: soldOut ? undefined : capacity,
     buttonText: "Learn More",
   }
 }

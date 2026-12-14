@@ -147,7 +147,7 @@ export default function CardsDesignSystemPage() {
               badges={[{ text: "Intermediate (3.0+)", variant: "secondary" }]}
               coach="Joey Manchurek"
               buttonText="Book Camp"
-              spotsRemaining={4}
+              totalSpots={16}
             />
             <CampCard
               id="example-low-stock"
@@ -159,7 +159,7 @@ export default function CardsDesignSystemPage() {
               badges={[{ text: "Intermediate (3.0+)", variant: "secondary" }]}
               coach="Joey Manchurek"
               buttonText="Book Camp"
-              spotsRemaining={2}
+              totalSpots={8}
             />
             <CampCard
               id="example-sold-out"
@@ -313,9 +313,9 @@ export default function CardsDesignSystemPage() {
                         <td className="py-2">Hide price, location, coach for recap cards</td>
                       </tr>
                       <tr className="border-b">
-                        <td className="py-2 pr-4"><code>spotsRemaining</code></td>
+                        <td className="py-2 pr-4"><code>totalSpots</code></td>
                         <td className="py-2 pr-4">number</td>
-                        <td className="py-2">Show availability badge</td>
+                        <td className="py-2">Total capacity, shown as &quot;Only X spots&quot;. Never spots left.</td>
                       </tr>
                       <tr className="border-b">
                         <td className="py-2 pr-4"><code>soldOut</code></td>
@@ -374,7 +374,7 @@ export default function CardsDesignSystemPage() {
   badges={[{ text: "Intermediate (3.0+)", variant: "secondary" }]}
   coach="Joey Manchurek"
   buttonText="Book Camp"
-  spotsRemaining={4}
+  totalSpots={16}
 />`}
                 </pre>
               </div>
