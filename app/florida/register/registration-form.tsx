@@ -329,8 +329,8 @@ function PolicyModal({ onClose }: { onClose: () => void }) {
         </p>
         <p className={r.policyK}>Hotel reservation</p>
         <p className={r.policyP}>
-          Marriott will send you a booking link following registration. Your hotel reservation is booked and paid for
-          directly with Marriott and is subject to Marriott&apos;s cancellation policy.
+          Marriott will send you a booking link later. Your hotel reservation is booked and paid for directly with
+          Marriott and is subject to Marriott&apos;s cancellation policy.
         </p>
         <p className={r.policyP}>
           If Marriott is unable to accommodate you, Breakaway will issue a{" "}
