@@ -590,3 +590,20 @@
     padding: 32px 22px;
   }
 }
+
+/* Sidebar: "Pickleball registration, including HST." under Due today. */
+.dueSub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--neutral-500, #6b7280);
+}
+
+/* Sidebar hotel note: a sentence, so it wraps and reads as body text. */
+.laterRow span.laterNote {
+  font-weight: 400;
+  white-space: normal;
+  line-height: 1.45;
+  color: var(--neutral-700);
+}

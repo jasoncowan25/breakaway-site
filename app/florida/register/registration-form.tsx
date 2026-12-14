@@ -13,8 +13,6 @@ import {
   BLOCK_CHECK_OUT,
   BLOCK_NIGHTS,
   BLOCK_RATE_CENTS,
-  FEE_CENTS,
-  HST_CENTS,
   NIGHTLY_RATE_CENTS,
   REFUND_DEADLINE,
   RESORT_FEE_CENTS,
@@ -36,7 +34,7 @@ type Level = "intermediate" | "intermediate_advanced" | "advanced" | "place_me"
 type RoomChoice = "own" | "shared" | "elsewhere"
 type Booker = "me" | "roommate"
 type Preference = "one_bed" | "two_beds" | "no_preference"
-type AgreementKey = "payment" | "cancellation" | "confirmation"
+type AgreementKey = "cancellation"
 
 const LEVELS: { value: Level; name: string; rating: string }[] = [
   { value: "intermediate", name: "Intermediate", rating: "3.0–3.5" },
@@ -81,15 +79,6 @@ const NOT_INCLUDED = [
 
 const AGREEMENTS: { key: AgreementKey; text: (openPolicy: () => void) => ReactNode }[] = [
   {
-    key: "payment",
-    text: () => (
-      <>
-        I&apos;m paying <b>$700 CAD + HST ({money(TOTAL_TODAY_CENTS)} CAD)</b>{" "}today for pickleball only. My hotel will be
-        booked and paid later with Marriott.
-      </>
-    ),
-  },
-  {
     key: "cancellation",
     text: (openPolicy) => (
       <>
@@ -103,17 +92,8 @@ const AGREEMENTS: { key: AgreementKey; text: (openPolicy: () => void) => ReactNo
           }}
         >
           cancellation policy
-        </a>
-        .
-      </>
-    ),
-  },
-  {
-    key: "confirmation",
-    text: () => (
-      <>
-        I understand that hotel rooms are subject to availability. If Marriott is unable to accommodate me, I&apos;ll
-        receive a full refund of my pickleball registration fee.
+        </a>{" "}
+        and understand that my hotel is booked and paid for separately through Marriott.
       </>
     ),
   },
@@ -209,7 +189,7 @@ function validate(f: FormState, agreed: Record<AgreementKey, boolean>): Errors {
   if (f.phone.replace(/\D/g, "").length !== 10) e.phone = "Enter a 10-digit phone number."
   if (!clean(f.city)) e.city = "Enter your city."
   if (!clean(f.region)) e.region = "Enter your province or state."
-  if (!Object.values(agreed).every(Boolean)) e.agreements = "Tick all three boxes to continue."
+  if (!Object.values(agreed).every(Boolean)) e.agreements = "Tick the box to continue."
   return e
 }
 
@@ -450,9 +430,7 @@ function Closed() {
 export function RegistrationForm({ closed }: { closed: boolean }) {
   const [f, setF] = useState<FormState>(INITIAL)
   const [agreed, setAgreed] = useState<Record<AgreementKey, boolean>>({
-    payment: false,
     cancellation: false,
-    confirmation: false,
   })
   const [agreedAt, setAgreedAt] = useState<Partial<Record<AgreementKey, string>>>({})
   const [errors, setErrors] = useState<Errors>({})
@@ -520,9 +498,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
       stay: f.room === "elsewhere" ? "elsewhere" : f.room ? "marriott" : "",
       room,
       agreements: {
-        paymentAcknowledgedAt: agreedAt.payment,
         cancellationAcceptedAt: agreedAt.cancellation,
-        tripConfirmationAcknowledgedAt: agreedAt.confirmation,
       },
     }
   }, [f, agreedAt])
@@ -687,15 +663,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
     </div>
   )
 
-  /* Hotel wording shared by the recap and the summary. */
-  const hotelLine =
-    f.room === "own"
-      ? `Own room · ${BLOCK_NIGHTS} nights`
-      : f.room === "shared"
-        ? `Your share · ${BLOCK_NIGHTS} nights`
-        : f.room === "elsewhere"
-          ? "Staying elsewhere"
-          : "Choose a room option"
+  /* Hotel wording for the room recap. */
   const hotelAmount =
     f.room === "own"
       ? `${money(BLOCK_RATE_CENTS)} USD + tax`
@@ -1098,11 +1066,6 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                           <Icon name="card" size={20} strokeWidth={2.5} />
                           {preparing ? "Preparing secure payment…" : "Continue to Payment"}
                         </button>
-                        <p className="continue-hint">
-                          Opens the payment section below. You&apos;re only charged {money(TOTAL_TODAY_CENTS)} CAD today,
-                          for pickleball.
-                          {f.room !== "elsewhere" ? " Marriott will send the hotel reservation link once the rooms are allocated." : ""}
-                        </p>
                         {submitted && Object.keys(errors).length > 0 ? (
                           <div className="checkout-error" role="alert">
                             A few details still need your attention. Check the highlighted fields above.
@@ -1119,17 +1082,13 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                 </div>
 
                 {/* 4 · Payment */}
-                <div className={`section pay-section${revealed ? " open reveal-section" : " locked"}`} id="payment">
+                {revealed ? (
+                <div className="section pay-section open reveal-section" id="payment">
                   <div className="sec-head">
                     <span className="sec-num">4</span>
                     <h3 className="sec-title">Payment</h3>
-                    {revealed ? null : (
-                      <span className="sec-lock">
-                        <Icon name="lock" size={15} />
-                      </span>
-                    )}
                   </div>
-                  {revealed && session && stripeOptions ? (
+                  {session && stripeOptions ? (
                     <>
                       <p className="sec-sub" style={{ display: "flex", alignItems: "center", gap: 7 }}>
                         <span style={{ display: "inline-flex", flex: "none" }}>
@@ -1146,10 +1105,9 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                         </div>
                       ) : null}
                     </>
-                  ) : (
-                    <p className="pay-collapsed-hint">Complete the details above to unlock payment.</p>
-                  )}
+                  ) : null}
                 </div>
+                ) : null}
               </div>
             </div>
 
@@ -1181,18 +1139,11 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                       </span>
                     </div>
                   </div>
-                  <div className="price-rows">
-                    <div className="pr">
-                      <span>Pickleball registration</span>
-                      <span>{money(FEE_CENTS)}</span>
-                    </div>
-                    <div className="pr">
-                      <span>HST (13%)</span>
-                      <span>{money(HST_CENTS)}</span>
-                    </div>
-                  </div>
                   <div className="total-row">
-                    <span className="k">Due now</span>
+                    <span className="k">
+                      Due today
+                      <span className={r.dueSub}>Pickleball registration, including HST.</span>
+                    </span>
                     <span className="v">
                       {money(TOTAL_TODAY_CENTS)}
                       <small>CAD</small>
@@ -1202,11 +1153,14 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                   <div className={r.later} aria-live="polite">
                     <div className={r.laterHead}>
                       <span>Hotel</span>
-                      <span>Paid later to Marriott</span>
+                      <span>Paid separately</span>
                     </div>
                     <div className={r.laterRow}>
-                      <span>{hotelLine}</span>
-                      <span>{hotelAmount}</span>
+                      <span className={r.laterNote}>
+                        {f.room === "elsewhere"
+                          ? "Staying elsewhere. No hotel cost."
+                          : "Marriott will send you a booking link once rooms are allocated."}
+                      </span>
                     </div>
                   </div>
 
@@ -1222,14 +1176,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                       {paying ? "Processing…" : `Complete Registration — ${money(TOTAL_TODAY_CENTS)} CAD`}
                       {paying ? null : <Icon name="arrow" size={20} strokeWidth={2.5} />}
                     </button>
-                  ) : (
-                    <div className="sum-cta-msg">
-                      <span className="scm-ic">
-                        <Icon name="user" size={15} />
-                      </span>
-                      Complete your details to continue.
-                    </div>
-                  )}
+                  ) : null}
                 </div>
               </div>
               <div className="trust">
@@ -1238,7 +1185,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                 </span>
                 <span className="t">
                   <b>Free cancellation until {REFUND_DEADLINE}.</b>{" "}After that, you can transfer your spot to another
-                  player. If Marriott can&apos;t accommodate you, you get a full refund of your pickleball registration fee.
+                  player. If Marriott can&apos;t accommodate you, we&apos;ll refund your pickleball fee in full.
                 </span>
               </div>
             </aside>
