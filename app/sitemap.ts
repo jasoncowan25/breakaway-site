@@ -49,6 +49,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Muskoka Hub
     sitemapEntry("/pickleball-camps/muskoka", "weekly", 0.9),
     sitemapEntry("/pickleball-camps/muskoka/recap", "monthly", 0.7),
+    // Destination camp (registration pages are private and noindex)
+    sitemapEntry("/florida", "weekly", 0.9),
   ]
 
   const publishedCampCards = await getPublishedPublicCampCards(48).catch(() => [])

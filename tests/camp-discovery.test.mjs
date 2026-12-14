@@ -54,6 +54,10 @@ test("promotes the winter Kids Weekly program under the Kids filter", () => {
   )
 })
 
+test("links the Florida destination camp from related links", () => {
+  assert.equal(RELATED_CAMP_LINKS.some((link) => link.href === "/florida"), true)
+})
+
 test("links the Kids Weekly page from related links and navigation until the run ends", () => {
   assert.equal(RELATED_CAMP_LINKS.some((link) => link.href.includes("kids-weekly")), true)
   assert.equal(staticPublicCampNavItems("2027-04-19").some((item) => item.href.includes("kids-weekly")), true)

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 import { JsonLd } from "@/components/JsonLd"
-import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo"
+import { breadcrumbJsonLd, eventJsonLd, faqJsonLd } from "@/lib/seo"
 
 import { InterestForm } from "./interest-form"
 import { ResortMap } from "./resort-map"
@@ -325,6 +325,19 @@ export default function FloridaPage() {
           { name: "Home", path: "/" },
           { name: "Breakaway Florida 2027", path: canonical },
         ])}
+      />
+      <JsonLd
+        data={eventJsonLd({
+          name: "Breakaway Florida 2027: Pickleball Destination Camp",
+          description:
+            "Five days of pickleball at the Fort Lauderdale Marriott Harbor Beach Resort & Spa. Check in Sunday, March 21, pickleball March 22–26, check out Friday, March 26, 2027. 32 players in three groups by level, with pro training from Breakaway.",
+          path: canonical,
+          startDate: "2027-03-21",
+          endDate: "2027-03-26",
+          image: "/florida/hero.jpg",
+          locationName: "Fort Lauderdale Marriott Harbor Beach Resort & Spa",
+          address: "3030 Holiday Drive, Fort Lauderdale, FL 33316, USA",
+        })}
       />
       <JsonLd data={faqJsonLd(FAQ.map(({ question, answer }) => ({ question, answer })))} />
 

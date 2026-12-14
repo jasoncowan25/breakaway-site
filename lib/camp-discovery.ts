@@ -60,6 +60,7 @@ export const RELATED_CAMP_LINKS = [
     href: "/pickleball-coaches",
   },
   { label: "Camp schedule", homeLabel: "Camp schedule", href: "/schedule" },
+  { label: "Florida pickleball trip", homeLabel: "Florida pickleball trip", href: "/florida" },
   {
     label: "Pickleball Kids Weekly",
     homeLabel: "Pickleball Kids Weekly",

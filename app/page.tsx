@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { CampFinder } from "@/components/CampFinder"
 import { ValueProps } from "@/components/ValueProps"
 import { CampCard } from "@/components/CampCard"
+import { FloridaHubCard } from "@/components/FloridaHubCard"
 import { MuskokaHubCard } from "@/components/MuskokaHubCard"
 import { HeroAvatars } from "@/components/HeroAvatars"
 import { HeroVideo } from "@/components/HeroVideo"
@@ -99,6 +100,7 @@ export default async function HomePage() {
             {publishedCampCards.map((camp) => (
               <CampCard key={camp.id} {...camp} />
             ))}
+            <FloridaHubCard className="md:col-span-2 lg:col-start-2 lg:row-start-1 lg:row-span-2" />
           </div>
         </div>
       </section>
