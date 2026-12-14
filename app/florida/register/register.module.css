@@ -6,6 +6,40 @@
  * the "paid later" hotel line.
  */
 
+/* ── Top banner ────────────────────────────────────────────── */
+
+.promo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -4px 0 18px;
+}
+
+.promoItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--lime-100);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.promoItem svg {
+  flex: none;
+  color: var(--brand-olive);
+}
+
+@media (max-width: 520px) {
+  .promoItem {
+    border-radius: var(--radius-lg);
+    font-size: 0.88rem;
+  }
+}
+
 /* ── Price cards ───────────────────────────────────────────── */
 
 .cost {
@@ -296,10 +330,63 @@
   color: var(--neutral-500);
 }
 
+.options2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 @media (max-width: 560px) {
-  .options {
+  .options,
+  .options2 {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── Fixed hotel dates ─────────────────────────────────────── */
+
+.dates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  background: var(--neutral-50);
+}
+
+.dates > svg {
+  flex: none;
+  color: var(--neutral-400);
+}
+
+.dateK {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--neutral-500);
+}
+
+.dateV {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.nights {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--navy-50);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+:global(.co-scope) .upgrade {
+  margin-top: 6px;
 }
 
 /* ── Form bits ─────────────────────────────────────────────── */

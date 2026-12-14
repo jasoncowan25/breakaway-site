@@ -11,10 +11,9 @@ import {
   BLOCK_CHECK_IN,
   BLOCK_CHECK_OUT,
   BLOCK_NIGHTS,
-  EARLIEST_CHECK_IN,
+  BLOCK_TOTAL_CENTS,
   FEE_CENTS,
   HST_CENTS,
-  LATEST_CHECK_OUT,
   NIGHTLY_TAX_CENTS,
   NIGHTLY_TOTAL_CENTS,
   NON_REFUNDABLE_FROM,
@@ -23,10 +22,8 @@ import {
   ROOM_RATE_CENTS,
   TOTAL_TODAY_CENTS,
   TRIP,
-  hotelEstimate,
+  SHARED_PER_PERSON_CENTS,
   money,
-  nightsBetween,
-  stayRange,
 } from "./pricing"
 
 const stripePublishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? ""
@@ -36,28 +33,28 @@ const apiBase = (process.env.NEXT_PUBLIC_BREAKAWAY_API_URL ?? "https://api.break
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]
 const CONTACT = "hello@breakawaypickleball.ca"
 
-type Level = "intermediate" | "intermediate_advanced" | "advanced"
+type Level = "intermediate" | "intermediate_advanced" | "advanced" | "place_me"
 type RoomChoice = "own" | "shared" | "elsewhere"
 type Booker = "me" | "roommate"
-type Preference = "one_bed" | "two_beds" | "suite" | "no_preference"
+type Preference = "one_bed" | "two_beds" | "no_preference"
 type AgreementKey = "payment" | "cancellation" | "hotel" | "confirmation"
 
 const LEVELS: { value: Level; name: string; rating: string }[] = [
   { value: "intermediate", name: "Intermediate", rating: "3.0–3.5" },
   { value: "intermediate_advanced", name: "Intermediate Advanced", rating: "3.75–4.25" },
   { value: "advanced", name: "Advanced", rating: "4.5+" },
+  { value: "place_me", name: "Not sure", rating: "Place me in the right group" },
 ]
 
 const PREFERENCES: { value: Preference; label: string }[] = [
   { value: "one_bed", label: "One bed" },
   { value: "two_beds", label: "Two beds" },
-  { value: "suite", label: "Suite upgrade" },
   { value: "no_preference", label: "No preference" },
 ]
 
 const PICKLEBALL_INCLUDES = [
   "Five mornings of organized play, two hours each morning",
-  "Three hours of professional coaching during the week",
+  "Professional coaching on 3 days",
   "Reserved pickleball courts",
   "Groups by level, with organized games and rotations",
   "Prizes and giveaways",
@@ -88,8 +85,8 @@ const AGREEMENTS: { key: AgreementKey; text: (openPolicy: () => void) => ReactNo
     key: "payment",
     text: () => (
       <>
-        I&apos;m paying <b>$700 CAD + HST ({money(TOTAL_TODAY_CENTS)} CAD)</b>{" "}today for pickleball only. My hotel is booked
-        and paid separately with Marriott.
+        I&apos;m paying <b>$700 CAD + HST ({money(TOTAL_TODAY_CENTS)} CAD)</b>{" "}today for pickleball only. My hotel will be
+        booked and paid separately with Marriott.
       </>
     ),
   },
@@ -135,11 +132,10 @@ interface FormState {
   room: RoomChoice | ""
   booker: Booker | ""
   roommate: string
-  checkIn: string
-  checkOut: string
   adults: string
   children: string
   preference: Preference | ""
+  upgradeQuote: boolean
   requests: string
   firstName: string
   lastName: string
@@ -155,11 +151,10 @@ const INITIAL: FormState = {
   room: "",
   booker: "",
   roommate: "",
-  checkIn: BLOCK_CHECK_IN,
-  checkOut: BLOCK_CHECK_OUT,
   adults: "1",
   children: "0",
   preference: "",
+  upgradeQuote: false,
   requests: "",
   firstName: "",
   lastName: "",
@@ -168,6 +163,9 @@ const INITIAL: FormState = {
   city: "",
   region: "",
 }
+
+/** Fields holding text, which the shared input helper renders. */
+type TextKey = { [K in keyof FormState]: FormState[K] extends string ? K : never }[keyof FormState]
 
 type ErrorKey = keyof FormState | "agreements"
 type Errors = Partial<Record<ErrorKey, string>>
@@ -178,7 +176,6 @@ const FIELD_ORDER: ErrorKey[] = [
   "room",
   "booker",
   "roommate",
-  "checkOut",
   "preference",
   "firstName",
   "lastName",
@@ -212,14 +209,7 @@ function validate(f: FormState, agreed: Record<AgreementKey, boolean>): Errors {
     if (!f.booker) e.booker = "Tell us who is booking the room."
     if (!clean(f.roommate)) e.roommate = "Enter your roommate's name."
   }
-  if (booksRoom(f)) {
-    if (!f.checkIn || !f.checkOut || nightsBetween(f.checkIn, f.checkOut) < 1) {
-      e.checkOut = "Check-out must be after check-in."
-    } else if (f.checkIn < EARLIEST_CHECK_IN || f.checkOut > LATEST_CHECK_OUT) {
-      e.checkOut = "Choose dates between March 14 and March 31, 2027."
-    }
-    if (!f.preference) e.preference = "Choose a bed preference."
-  }
+  if (booksRoom(f) && !f.preference) e.preference = "Choose a bed preference."
   if (!clean(f.firstName)) e.firstName = "Enter your first name."
   if (!clean(f.lastName)) e.lastName = "Enter your last name."
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = "Enter a valid email address."
@@ -230,21 +220,8 @@ function validate(f: FormState, agreed: Record<AgreementKey, boolean>): Errors {
   return e
 }
 
-/** What the hotel costs for the current choice, always in USD. */
-function hotelQuote(f: FormState) {
-  const nights = booksRoom(f) ? nightsBetween(f.checkIn, f.checkOut) : BLOCK_NIGHTS
-  const validNights = nights >= 1 ? nights : BLOCK_NIGHTS
-  const roomTotal = hotelEstimate(validNights).totalCents
-  return {
-    nights: validNights,
-    roomTotal,
-    perPerson: Math.round(roomTotal / 2),
-    ownTotal: hotelEstimate(f.room === "own" ? validNights : BLOCK_NIGHTS).totalCents,
-    sharedEach: Math.round(hotelEstimate(f.room === "shared" && f.booker === "me" ? validNights : BLOCK_NIGHTS).totalCents / 2),
-  }
-}
-
 function levelLabel(level: Level | ""): string {
+  if (level === "place_me") return "Not sure: place me in the right group"
   const found = LEVELS.find((l) => l.value === level)
   return found ? `${found.name} (${found.rating})` : ""
 }
@@ -351,9 +328,13 @@ function PolicyModal({ onClose }: { onClose: () => void }) {
         <h3 className="policy-h">Cancellation Policy</h3>
         <p className={r.policyK}>Pickleball registration</p>
         <p className={r.policyP}>
-          <b>Free cancellation until {REFUND_DEADLINE}.</b>{" "}Cancel on or before that date for a full refund of your $700
-          CAD fee and the HST you paid. From {NON_REFUNDABLE_FROM}, registrations are non-refundable. To cancel, email{" "}
-          <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
+          <b>Free cancellation until {REFUND_DEADLINE}.</b>{" "}Cancel by then for a full refund of your $700 CAD fee and
+          the HST you paid.
+        </p>
+        <p className={r.policyP}>
+          Your fee holds your spot on court, so from {NON_REFUNDABLE_FROM} it&apos;s <b>non-refundable</b>, but it&apos;s{" "}
+          <b>transferable</b>: another player can take your spot. To cancel or transfer, email{" "}
+          <a href={`mailto:${CONTACT}`}>{CONTACT}</a>{" "}with the new player&apos;s name, email and level.
         </p>
         <p className={r.policyK}>Hotel reservation</p>
         <p className={r.policyP}>
@@ -406,6 +387,16 @@ function PanelHead() {
     <div className="panel-head">
       <span className="eyebrow">Early bird registration</span>
       <h1 className="camp-title">Breakaway Florida 2027</h1>
+      <div className={r.promo}>
+        <span className={r.promoItem}>
+          <Icon name="cal" size={16} />
+          Early bird pricing until December&nbsp;27
+        </span>
+        <span className={r.promoItem}>
+          <Icon name="users" size={16} />
+          Limited spots
+        </span>
+      </div>
       <div className="camp-meta">
         <div className="m">
           <span className="ico">
@@ -497,7 +488,6 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
     setAgreedAt((prev) => ({ ...prev, [key]: value ? new Date().toISOString() : undefined }))
   }
 
-  const quote = hotelQuote(f)
   const booking = booksRoom(f)
 
   const payload = useMemo(() => {
@@ -507,13 +497,14 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
           ? { arrangement: "sharing", bookerName: clean(f.roommate) }
           : {
               arrangement: "booking",
-              checkIn: f.checkIn,
-              checkOut: f.checkOut,
+              checkIn: BLOCK_CHECK_IN,
+              checkOut: BLOCK_CHECK_OUT,
               adults: f.room === "shared" ? 2 : Number(f.adults),
               children: f.room === "shared" ? 0 : Number(f.children),
               preference: f.preference || null,
               roommates: f.room === "shared" ? clean(f.roommate) : "",
               requests: f.requests.trim(),
+              upgradeQuote: f.upgradeQuote,
             }
         : null
     return {
@@ -672,7 +663,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
   }
 
   const input = (
-    key: keyof FormState,
+    key: TextKey,
     label: string,
     opts: { type?: string; autoComplete?: string; inputMode?: "tel" | "email" | "text"; optional?: boolean; placeholder?: string } = {},
   ) => (
@@ -700,21 +691,20 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
   /* Hotel wording shared by the recap and the summary. */
   const hotelLine =
     f.room === "own"
-      ? `Own room · ${quote.nights} ${quote.nights === 1 ? "night" : "nights"}`
+      ? `Own room · ${BLOCK_NIGHTS} nights`
       : f.room === "shared"
-        ? `Your share · ${quote.nights} nights`
+        ? `Your share · ${BLOCK_NIGHTS} nights`
         : f.room === "elsewhere"
           ? "Staying elsewhere"
           : "Choose a room option"
   const hotelAmount =
     f.room === "own"
-      ? `${money(quote.roomTotal)} USD`
+      ? `${money(BLOCK_TOTAL_CENTS)} USD`
       : f.room === "shared"
-        ? `${money(quote.perPerson)} USD`
+        ? `${money(SHARED_PER_PERSON_CENTS)} USD`
         : f.room === "elsewhere"
           ? "None"
           : "—"
-  const outsideBlock = booking && (f.checkIn < BLOCK_CHECK_IN || f.checkOut > BLOCK_CHECK_OUT)
 
   const hotelRecap =
     f.room === "elsewhere"
@@ -723,11 +713,12 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
         ? `Shared room booked by ${clean(f.roommate)}`
         : [
             f.room === "shared" ? `Shared room with ${clean(f.roommate)}, booked by you` : "Own room",
-            `${stayRange(f.checkIn, f.checkOut)} (${quote.nights} ${quote.nights === 1 ? "night" : "nights"})`,
+            `March 21–26, 2027 (${BLOCK_NIGHTS} nights)`,
             f.room === "own"
               ? `${f.adults} ${f.adults === "1" ? "adult" : "adults"}${f.children !== "0" ? `, ${f.children} ${f.children === "1" ? "child" : "children"}` : ""}`
               : "",
             preferenceLabel(f.preference),
+            f.upgradeQuote ? "Send upgrade costs" : "",
           ]
             .filter(Boolean)
             .join(" · ")
@@ -768,7 +759,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                       <div className="ds-group">
                         <span className="ds-k">Due now</span>
                         <span className="ds-sub">
-                          {money(TOTAL_TODAY_CENTS)} CAD · free cancellation until {REFUND_DEADLINE}
+                          {money(TOTAL_TODAY_CENTS)} CAD · free cancellation until {REFUND_DEADLINE}, then transferable
                         </span>
                       </div>
                     </div>
@@ -791,6 +782,10 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                             Free cancellation until <b>{REFUND_DEADLINE}</b>
                           </span>
                         </p>
+                        <p className={r.fact}>
+                          <Icon name="transfer" size={15} strokeWidth={2.5} />
+                          <span>After that, non-refundable but transferable to another player</span>
+                        </p>
                         <Expander title="What's included">
                           <Ticks items={PICKLEBALL_INCLUDES} />
                           <p className={r.expNote}>Limited to 32 players across all levels.</p>
@@ -801,7 +796,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                         <legend className="substep-title">
                           Your level<span className={r.req}>*</span>
                         </legend>
-                        <div className={r.options}>
+                        <div className={`${r.options} ${r.options2}`}>
                           {LEVELS.map((level) => (
                             <OptionCard
                               key={level.value}
@@ -867,16 +862,16 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                               checked={f.room === "own"}
                               onSelect={() => set("room", "own")}
                               title="Own room"
-                              price={`${money(quote.ownTotal)} USD`}
-                              sub={`${f.room === "own" ? quote.nights : BLOCK_NIGHTS} nights · per room`}
+                              price={`${money(BLOCK_TOTAL_CENTS)} USD`}
+                              sub={`${BLOCK_NIGHTS} nights · per room`}
                             />
                             <OptionCard
                               name="room"
                               checked={f.room === "shared"}
                               onSelect={() => set("room", "shared")}
                               title="Shared room"
-                              price={`${money(quote.sharedEach)} USD`}
-                              sub={`${f.room === "shared" && f.booker === "me" ? quote.nights : BLOCK_NIGHTS} nights · per person`}
+                              price={`${money(SHARED_PER_PERSON_CENTS)} USD`}
+                              sub={`${BLOCK_NIGHTS} nights · per person`}
                             />
                             <OptionCard
                               name="room"
@@ -902,8 +897,8 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                         <p className={r.fact}>
                           <Icon name="check" size={15} strokeWidth={3} />
                           <span>
-                            Nothing charged today. Once rooms are confirmed, we&apos;ll send Marriott&apos;s booking link
-                            and you pay Marriott directly.
+                            Nothing charged today. We&apos;ll send Marriott&apos;s reservation link once the trip is
+                            confirmed, and you pay Marriott directly.
                           </span>
                         </p>
                         <Expander title="What's included">
@@ -937,38 +932,17 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                       {booking ? (
                         <div className="substep">
                           <h4 className="substep-title">Room details</h4>
-                          <div className="field-row">
-                            <div className="field">
-                              <label className="lbl" htmlFor="fl-checkIn">
-                                Check-in<span className="req">*</span>
-                              </label>
-                              <input
-                                id="fl-checkIn"
-                                className="inp"
-                                type="date"
-                                min={EARLIEST_CHECK_IN}
-                                max={LATEST_CHECK_OUT}
-                                value={f.checkIn}
-                                onChange={(e) => set("checkIn", e.target.value)}
-                              />
+                          <div className={r.dates} aria-label="Hotel dates">
+                            <div>
+                              <span className={r.dateK}>Check-in</span>
+                              <span className={r.dateV}>Sunday, March 21, 2027</span>
                             </div>
-                            <div className="field">
-                              <label className="lbl" htmlFor="fl-checkOut">
-                                Check-out<span className="req">*</span>
-                              </label>
-                              <input
-                                id="fl-checkOut"
-                                className={`inp${errors.checkOut ? " invalid" : ""}`}
-                                type="date"
-                                min={EARLIEST_CHECK_IN}
-                                max={LATEST_CHECK_OUT}
-                                value={f.checkOut}
-                                onChange={(e) => set("checkOut", e.target.value)}
-                                aria-invalid={errors.checkOut ? true : undefined}
-                                aria-describedby={errors.checkOut ? "fl-checkOut-error" : undefined}
-                              />
-                              <FieldError id="fl-checkOut" message={errors.checkOut} />
+                            <Icon name="arrow" size={16} />
+                            <div>
+                              <span className={r.dateK}>Check-out</span>
+                              <span className={r.dateV}>Friday, March 26, 2027</span>
                             </div>
+                            <span className={r.nights}>{BLOCK_NIGHTS} nights</span>
                           </div>
                           {f.room === "own" ? (
                             <div className={`field-row ${r.gapTop}`}>
@@ -1015,6 +989,20 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                               ))}
                             </div>
                             <FieldError id="fl-preference" message={errors.preference} />
+                            <label className={`check ${r.upgrade}`}>
+                              <input
+                                type="checkbox"
+                                checked={f.upgradeQuote}
+                                onChange={(e) => set("upgradeQuote", e.target.checked)}
+                              />
+                              <span className="box">
+                                <Icon name="check" size={14} strokeWidth={3} />
+                              </span>
+                              <span className="txt">
+                                Send me room upgrade costs
+                                <span className="ck-sub">Upgrades are extra, in USD per night.</span>
+                              </span>
+                            </label>
                           </div>
                           <div className={`field ${r.gapTop}`}>
                             <label className="lbl" htmlFor="fl-requests">
@@ -1029,12 +1017,6 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                               onChange={(e) => set("requests", e.target.value)}
                             />
                           </div>
-                          {outsideBlock || f.preference === "suite" ? (
-                            <p className={r.note}>
-                              {outsideBlock ? "Nights outside March 21–26 depend on availability and may cost more. " : ""}
-                              {f.preference === "suite" ? "Marriott prices suite upgrades; the total above uses the group rate." : ""}
-                            </p>
-                          ) : null}
                         </div>
                       ) : null}
                     </div>
@@ -1121,8 +1103,9 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                           {preparing ? "Preparing secure payment…" : "Continue to Payment"}
                         </button>
                         <p className="continue-hint">
-                          Opens the payment section below. You&apos;re only charged {money(TOTAL_TODAY_CENTS)} CAD for
-                          pickleball.
+                          Opens the payment section below. You&apos;re only charged {money(TOTAL_TODAY_CENTS)} CAD today,
+                          for pickleball.
+                          {f.room !== "elsewhere" ? " We'll send the hotel reservation link once the trip is confirmed." : ""}
                         </p>
                         {submitted && Object.keys(errors).length > 0 ? (
                           <div className="checkout-error" role="alert">
@@ -1258,8 +1241,8 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                   <Icon name="shield" size={17} />
                 </span>
                 <span className="t">
-                  <b>Free cancellation until {REFUND_DEADLINE}.</b>{" "}If the trip doesn&apos;t go ahead, you get a full
-                  refund.
+                  <b>Free cancellation until {REFUND_DEADLINE}.</b>{" "}After that, you can transfer your spot to another
+                  player. If the trip doesn&apos;t go ahead, you get a full refund.
                 </span>
               </div>
             </aside>
