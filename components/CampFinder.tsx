@@ -14,6 +14,11 @@ export function CampFinder() {
   const [isMinimized, setIsMinimized] = useState(false)
 
   const handleSearch = () => {
+    // The Florida getaway has its own page with all three levels, not a camp listing.
+    if (location === "florida") {
+      router.push("/florida")
+      return
+    }
     const params = new URLSearchParams()
     if (location) params.set("location", location)
     if (skillLevel) params.set("skill", skillLevel)
@@ -49,6 +54,7 @@ export function CampFinder() {
                 <SelectContent>
                   <SelectItem value="toronto-gta">Toronto & GTA</SelectItem>
                   <SelectItem value="muskoka">Muskoka</SelectItem>
+                  <SelectItem value="florida">Florida</SelectItem>
                 </SelectContent>
               </Select>
             </div>
