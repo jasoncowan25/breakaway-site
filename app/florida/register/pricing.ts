@@ -63,6 +63,14 @@ export function hotelEstimate(nights: number): HotelEstimate {
 export const BLOCK_TOTAL_CENTS = hotelEstimate(BLOCK_NIGHTS).totalCents
 export const SHARED_PER_PERSON_CENTS = Math.round(BLOCK_TOTAL_CENTS / 2)
 
+/**
+ * What the page quotes for the hotel: room + resort fee, before tax (Jason:
+ * "mention taxes extra, don't put them in the quote"). $458 USD a night.
+ */
+export const NIGHTLY_RATE_CENTS = ROOM_RATE_CENTS + RESORT_FEE_CENTS
+export const BLOCK_RATE_CENTS = NIGHTLY_RATE_CENTS * BLOCK_NIGHTS
+export const SHARED_RATE_CENTS = Math.round(BLOCK_RATE_CENTS / 2)
+
 /** "March 21" from "2027-03-21". */
 export function dayLabel(day: string): string {
   const d = new Date(`${day}T12:00:00Z`)

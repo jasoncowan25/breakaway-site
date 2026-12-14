@@ -11,18 +11,17 @@ import {
   BLOCK_CHECK_IN,
   BLOCK_CHECK_OUT,
   BLOCK_NIGHTS,
-  BLOCK_TOTAL_CENTS,
+  BLOCK_RATE_CENTS,
   FEE_CENTS,
   HST_CENTS,
-  NIGHTLY_TAX_CENTS,
-  NIGHTLY_TOTAL_CENTS,
+  NIGHTLY_RATE_CENTS,
   NON_REFUNDABLE_FROM,
   REFUND_DEADLINE,
   RESORT_FEE_CENTS,
   ROOM_RATE_CENTS,
   TOTAL_TODAY_CENTS,
   TRIP,
-  SHARED_PER_PERSON_CENTS,
+  SHARED_RATE_CENTS,
   money,
 } from "./pricing"
 
@@ -699,9 +698,9 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
           : "Choose a room option"
   const hotelAmount =
     f.room === "own"
-      ? `${money(BLOCK_TOTAL_CENTS)} USD`
+      ? `${money(BLOCK_RATE_CENTS)} USD + tax`
       : f.room === "shared"
-        ? `${money(SHARED_PER_PERSON_CENTS)} USD`
+        ? `${money(SHARED_RATE_CENTS)} USD + tax`
         : f.room === "elsewhere"
           ? "None"
           : "—"
@@ -772,9 +771,6 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                         </div>
                         <p className={r.costAmount}>
                           $700 CAD <span>+ HST</span>
-                        </p>
-                        <p className={r.costSub}>
-                          {money(TOTAL_TODAY_CENTS)} CAD today: {money(FEE_CENTS)} + {money(HST_CENTS)} HST (13%)
                         </p>
                         <p className={r.fact}>
                           <Icon name="check" size={15} strokeWidth={3} />
@@ -862,16 +858,16 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                               checked={f.room === "own"}
                               onSelect={() => set("room", "own")}
                               title="Own room"
-                              price={`${money(BLOCK_TOTAL_CENTS)} USD`}
-                              sub={`${BLOCK_NIGHTS} nights · per room`}
+                              price={`${money(BLOCK_RATE_CENTS)} USD`}
+                              sub={`${BLOCK_NIGHTS} nights · per room, plus tax`}
                             />
                             <OptionCard
                               name="room"
                               checked={f.room === "shared"}
                               onSelect={() => set("room", "shared")}
                               title="Shared room"
-                              price={`${money(SHARED_PER_PERSON_CENTS)} USD`}
-                              sub={`${BLOCK_NIGHTS} nights · per person`}
+                              price={`${money(SHARED_RATE_CENTS)} USD`}
+                              sub={`${BLOCK_NIGHTS} nights · per person, plus tax`}
                             />
                             <OptionCard
                               name="room"
@@ -886,7 +882,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                         </fieldset>
                         <p className={r.rate}>
                           Group rate, March 21–26, 2027: {money(ROOM_RATE_CENTS)} room + {money(RESORT_FEE_CENTS)} resort
-                          fee + {money(NIGHTLY_TAX_CENTS)} tax (13%) = <b>{money(NIGHTLY_TOTAL_CENTS)} USD per night</b>
+                          fee = <b>{money(NIGHTLY_RATE_CENTS)} USD per night, plus tax</b> (currently 13%).
                         </p>
                         <p className={r.fact}>
                           <Icon name="check" size={15} strokeWidth={3} />
