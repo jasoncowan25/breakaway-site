@@ -329,8 +329,8 @@ function PolicyModal({ onClose }: { onClose: () => void }) {
         </p>
         <p className={r.policyK}>Hotel reservation</p>
         <p className={r.policyP}>
-          Marriott will send you a booking link later. Your hotel reservation is booked and paid for directly with
-          Marriott and is subject to Marriott&apos;s cancellation policy.
+          Marriott will send the hotel reservation link once the rooms are allocated. Your hotel reservation is booked
+          and paid for directly with Marriott and is subject to Marriott&apos;s cancellation policy.
         </p>
         <p className={r.policyP}>
           If Marriott is unable to accommodate you, Breakaway will issue a{" "}
@@ -893,8 +893,8 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                         <p className={r.fact}>
                           <Icon name="check" size={15} strokeWidth={3} />
                           <span>
-                            Nothing charged today. We&apos;ll send Marriott&apos;s reservation link once the trip is
-                            confirmed, and you pay Marriott directly.
+                            Nothing charged today. Marriott will send the hotel reservation link once the rooms are
+                            allocated, and you pay Marriott directly.
                           </span>
                         </p>
                         <Expander title="What's included">
@@ -1101,7 +1101,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                         <p className="continue-hint">
                           Opens the payment section below. You&apos;re only charged {money(TOTAL_TODAY_CENTS)} CAD today,
                           for pickleball.
-                          {f.room !== "elsewhere" ? " We'll send the hotel reservation link once the trip is confirmed." : ""}
+                          {f.room !== "elsewhere" ? " Marriott will send the hotel reservation link once the rooms are allocated." : ""}
                         </p>
                         {submitted && Object.keys(errors).length > 0 ? (
                           <div className="checkout-error" role="alert">

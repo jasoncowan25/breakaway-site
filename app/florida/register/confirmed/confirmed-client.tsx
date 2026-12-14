@@ -162,7 +162,7 @@ export function ConfirmedClient() {
       {atMarriott ? (
         <p className={r.notice}>
           Your hotel room isn&apos;t reserved yet. {sharing ? "It will be booked" : "You'll book it"}{" "}directly with Marriott:
-          we&apos;ll send the reservation link once the trip is confirmed.
+          Marriott will send the hotel reservation link once the rooms are allocated.
         </p>
       ) : null}
 
@@ -179,8 +179,8 @@ export function ConfirmedClient() {
               {atMarriott ? (
                 <li>
                   {sharing
-                    ? `We'll send Marriott's booking link to ${reg.bookerName || "the guest booking your room"}.`
-                    : "We'll send you Marriott's reservation link to book your room."}
+                    ? `Marriott will send the hotel reservation link to ${reg.bookerName || "the guest booking your room"} once the rooms are allocated.`
+                    : "Marriott will send you the hotel reservation link once the rooms are allocated."}
                 </li>
               ) : null}
               <li>Free cancellation until {REFUND_DEADLINE}. After that, you can transfer your spot to another player.</li>
