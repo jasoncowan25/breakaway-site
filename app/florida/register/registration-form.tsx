@@ -34,7 +34,7 @@ type Level = "intermediate" | "intermediate_advanced" | "advanced" | "place_me"
 type RoomChoice = "own" | "shared" | "elsewhere"
 type Booker = "me" | "roommate"
 type Preference = "one_bed" | "two_beds" | "no_preference"
-type AgreementKey = "cancellation"
+type AgreementKey = "terms" | "eyewear"
 
 const LEVELS: { value: Level; name: string; rating: string }[] = [
   { value: "intermediate", name: "Intermediate", rating: "3.0–3.5" },
@@ -79,10 +79,19 @@ const NOT_INCLUDED = [
 
 const AGREEMENTS: { key: AgreementKey; text: (openPolicy: () => void) => ReactNode }[] = [
   {
-    key: "cancellation",
+    // Same two boxes as camp checkout. This one also covers the Florida cancellation policy.
+    key: "terms",
     text: (openPolicy) => (
       <>
         I agree to the{" "}
+        <a href="/terms" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+          Terms
+        </a>
+        ,{" "}
+        <a href="/waiver" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+          Participant Waiver
+        </a>{" "}
+        and{" "}
         <a
           href="#policy"
           onClick={(e) => {
@@ -92,8 +101,17 @@ const AGREEMENTS: { key: AgreementKey; text: (openPolicy: () => void) => ReactNo
           }}
         >
           cancellation policy
-        </a>{" "}
-        and understand that my hotel is booked and paid for separately through Marriott.
+        </a>
+        , and understand that my hotel is booked and paid for separately through Marriott.
+      </>
+    ),
+  },
+  {
+    key: "eyewear",
+    text: () => (
+      <>
+        I understand protective eyewear is recommended but optional, and accept the risks of participating without
+        it.
       </>
     ),
   },
@@ -189,7 +207,7 @@ function validate(f: FormState, agreed: Record<AgreementKey, boolean>): Errors {
   if (f.phone.replace(/\D/g, "").length !== 10) e.phone = "Enter a 10-digit phone number."
   if (!clean(f.city)) e.city = "Enter your city."
   if (!clean(f.region)) e.region = "Enter your province or state."
-  if (!Object.values(agreed).every(Boolean)) e.agreements = "Tick the box to continue."
+  if (!Object.values(agreed).every(Boolean)) e.agreements = "Tick both boxes to continue."
   return e
 }
 
@@ -430,7 +448,8 @@ function Closed() {
 export function RegistrationForm({ closed }: { closed: boolean }) {
   const [f, setF] = useState<FormState>(INITIAL)
   const [agreed, setAgreed] = useState<Record<AgreementKey, boolean>>({
-    cancellation: false,
+    terms: false,
+    eyewear: false,
   })
   const [agreedAt, setAgreedAt] = useState<Partial<Record<AgreementKey, string>>>({})
   const [errors, setErrors] = useState<Errors>({})
@@ -498,7 +517,9 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
       stay: f.room === "elsewhere" ? "elsewhere" : f.room ? "marriott" : "",
       room,
       agreements: {
-        cancellationAcceptedAt: agreedAt.cancellation,
+        termsAcceptedAt: agreedAt.terms,
+        cancellationAcceptedAt: agreedAt.terms,
+        eyewearAcknowledgedAt: agreedAt.eyewear,
       },
     }
   }, [f, agreedAt])
