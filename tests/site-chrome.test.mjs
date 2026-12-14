@@ -21,6 +21,8 @@ test("keeps focused and internal routes chromeless", () => {
   for (const path of [
     "/checkout/example",
     "/checkout/confirmation",
+    "/florida/register",
+    "/florida/register/confirmed",
     "/waiver",
     "/waiver-sign/token",
     "/waiver-u18/token",
@@ -35,7 +37,7 @@ test("keeps focused and internal routes chromeless", () => {
 })
 
 test("matches chromeless prefixes only at complete route boundaries", () => {
-  for (const path of ["/checkout-guide", "/waivers", "/countdown-builder", "/design-systems"]) {
+  for (const path of ["/checkout-guide", "/waivers", "/countdown-builder", "/design-systems", "/florida", "/florida/registered"]) {
     assert.equal(shouldRenderSiteChrome(path), true, path)
   }
 })

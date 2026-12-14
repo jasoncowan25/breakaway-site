@@ -1,5 +1,7 @@
 const CHROMELESS_ROUTE_PREFIXES = [
   "/checkout",
+  // The private Florida trip registration uses the camp checkout layout.
+  "/florida/register",
   "/waiver",
   "/waiver-sign",
   "/waiver-u18",

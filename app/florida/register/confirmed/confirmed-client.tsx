@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
 
-import s from "../../florida.module.css"
+import { Icon } from "@/components/Icon"
 import r from "../register.module.css"
-import { money } from "../pricing"
+import { REFUND_DEADLINE, money } from "../pricing"
 
 const apiBase = (process.env.NEXT_PUBLIC_BREAKAWAY_API_URL ?? "https://api.breakawaypickleball.ca").replace(/\/$/, "")
 
@@ -81,17 +81,17 @@ export function ConfirmedClient() {
 
   if (view.kind === "loading") {
     return (
-      <div className={r.confirmCard} aria-busy="true">
-        <p className={r.confirmLead}>Confirming your registration…</p>
+      <div className={`success-card ${r.stateCard}`} aria-busy="true">
+        <p>Confirming your registration…</p>
       </div>
     )
   }
 
   if (view.kind === "processing") {
     return (
-      <div className={r.confirmCard}>
-        <h1 className={r.confirmTitle}>Your payment is processing.</h1>
-        <p className={r.confirmLead}>
+      <div className={`success-card ${r.stateCard}`}>
+        <h1>Your payment is processing.</h1>
+        <p>
           This can take a moment. We&apos;ll email your confirmation as soon as it clears. Questions? Write to{" "}
           <a href="mailto:hello@breakawaypickleball.ca">hello@breakawaypickleball.ca</a>.
         </p>
@@ -101,21 +101,17 @@ export function ConfirmedClient() {
 
   if (view.kind === "failed" || view.kind === "error") {
     return (
-      <div className={r.confirmCard}>
-        <h1 className={r.confirmTitle}>
-          {view.kind === "failed" ? "Your payment didn't go through." : "We couldn't load your registration."}
-        </h1>
-        <p className={r.confirmLead}>
+      <div className={`success-card ${r.stateCard}`}>
+        <h1>{view.kind === "failed" ? "Your payment didn't go through." : "We couldn't load your registration."}</h1>
+        <p>
           {view.kind === "failed"
-            ? "You haven't been charged. Go back to the registration page to try again with another card."
+            ? "You haven't been charged. Go back and try again with another card."
             : "If you completed payment, your confirmation email is on its way. Otherwise, go back and try again."}{" "}
           Questions? Write to <a href="mailto:hello@breakawaypickleball.ca">hello@breakawaypickleball.ca</a>.
         </p>
-        <p>
-          <a href="/florida/register#register" className={s.btnLime}>
-            Back to registration
-          </a>
-        </p>
+        <a href="/florida/register" className={r.stateBtn}>
+          Back to registration
+        </a>
       </div>
     )
   }
@@ -125,67 +121,76 @@ export function ConfirmedClient() {
   const sharing = reg.roomArrangement === "sharing"
 
   return (
-    <div className={r.confirmCard}>
-      <span className={r.confirmIcon}>
-        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M20 6 9 17l-5-5" />
-        </svg>
-      </span>
-      <div className={s.stack12}>
-        <p className={s.eyebrow}>Breakaway Florida 2027</p>
-        <h1 className={r.confirmTitle}>You&apos;re registered{reg.firstName ? `, ${reg.firstName}` : ""}!</h1>
-        <p className={r.confirmLead}>
-          We&apos;re looking forward to seeing you in Florida. Your early bird pickleball registration has been received.
-        </p>
-      </div>
-
-      <div className={r.paidBox}>
-        <div>
-          <p className={r.dueLabel} style={{ color: "var(--lime-700)" }}>
-            Amount paid
-          </p>
-          <p className={r.fine}>
-            {money(reg.subtotalCents)} registration + {money(reg.taxCents)} HST · {reg.levelLabel}
-          </p>
+    <div className="success-card">
+      <div className="success-top">
+        <div className="success-badge">
+          <Icon name="check" size={40} strokeWidth={3} />
         </div>
-        <p className={r.paidAmount}>{money(reg.amountTotalCents)} CAD</p>
+        <h1>You&apos;re registered{reg.firstName ? `, ${reg.firstName}` : ""}!</h1>
+        <div className="order">
+          Registration <b>#{reg.reference}</b>
+        </div>
       </div>
 
-      <div className={s.stack12}>
-        <h2 className={r.cardHeading}>What happens next?</h2>
-        <ol className={r.nextList}>
-          <li>We&apos;ll confirm the trip following the early bird registration deadline on December 27.</li>
-          {atMarriott ? (
-            <li>
-              {sharing
-                ? `We'll send Marriott's private reservation link to ${reg.bookerName || "the guest booking your room"}, with instructions to complete the booking.`
-                : "We'll send you Marriott's private reservation link with instructions to complete your booking."}
-            </li>
-          ) : null}
-          <li>Keep an eye on your inbox for updates from the Breakaway team.</li>
-        </ol>
+      <div className="success-camp">
+        <span className="eb">Early bird registration</span>
+        <div className="nm">Breakaway Florida 2027</div>
+        <div className="wc">March 22–26, 2027 · Marriott Harbor Beach, Fort Lauderdale</div>
+      </div>
+
+      <div className="success-facts">
+        <div className="f">
+          <div className="k">Paid</div>
+          <div className="v">
+            {money(reg.amountTotalCents)} CAD
+            <span className="sub">
+              {money(reg.subtotalCents)} + {money(reg.taxCents)} HST
+            </span>
+          </div>
+        </div>
+        <div className="f">
+          <div className="k">Level</div>
+          <div className="v">{reg.levelLabel}</div>
+        </div>
+        <div className="f">
+          <div className="k">Confirmation sent to</div>
+          <div className="v">{reg.email}</div>
+        </div>
       </div>
 
       {atMarriott ? (
         <p className={r.notice}>
-          Your hotel room has not yet been reserved. {sharing ? "The room will need to be booked" : "You will need to complete your reservation"} directly
-          with Marriott.
+          Your hotel room isn&apos;t reserved yet. {sharing ? "It will be booked" : "You'll book it"} directly with Marriott
+          once rooms are confirmed.
         </p>
       ) : null}
 
-      <p className={r.hint}>
-        We&apos;ve emailed a confirmation to <strong>{reg.email}</strong>. Please wait for our trip confirmation before
-        making non-refundable travel arrangements.
-      </p>
-
-      <p className={r.signoff}>
-        Questions? <a href="mailto:hello@breakawaypickleball.ca">hello@breakawaypickleball.ca</a>
-        <br />
-        <br />
-        See you on the courts!
-        <strong>The Breakaway Team</strong>
-      </p>
-      <p className={r.fine}>Registration #{reg.reference}</p>
+      <div className="success-acct">
+        <div className="acct-note plain">
+          <span className="an-ico">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/breakaway-monogram.png" alt="Breakaway" />
+          </span>
+          <div className="an-copy">
+            <div className="an-h">What happens next</div>
+            <ol className={r.next}>
+              <li>We confirm the trip after early bird registration closes on December 27.</li>
+              {atMarriott ? (
+                <li>
+                  {sharing
+                    ? `We'll send Marriott's booking link to ${reg.bookerName || "the guest booking your room"}.`
+                    : "We'll send you Marriott's booking link to reserve your room."}
+                </li>
+              ) : null}
+              <li>Free cancellation until {REFUND_DEADLINE}.</li>
+            </ol>
+            <div className="an-p">
+              Please wait for our trip confirmation before booking non-refundable travel. Questions?{" "}
+              <a href="mailto:hello@breakawaypickleball.ca">hello@breakawaypickleball.ca</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

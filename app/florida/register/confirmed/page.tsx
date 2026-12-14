@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
 
-import s from "../../florida.module.css"
-import r from "../register.module.css"
 import { ConfirmedClient } from "./confirmed-client"
+import "@/styles/tokens.css"
+import "@/styles/checkout.css"
+import "@/styles/checkout-integration.css"
 
 export const metadata: Metadata = {
   title: "You're Registered | Breakaway Florida 2027",
@@ -12,14 +13,16 @@ export const metadata: Metadata = {
 
 export default function FloridaRegisterConfirmedPage() {
   return (
-    <main className={`${s.page} ${r.page}`}>
-      <section className={r.confirmSection}>
-        <div className={s.container}>
-          <Suspense fallback={null}>
-            <ConfirmedClient />
-          </Suspense>
+    <div className="co-scope">
+      <div className="backdrop bg-clean" style={{ justifyContent: "center" }}>
+        <div className="shell view">
+          <div className="success-wrap">
+            <Suspense fallback={null}>
+              <ConfirmedClient />
+            </Suspense>
+          </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </div>
   )
 }
