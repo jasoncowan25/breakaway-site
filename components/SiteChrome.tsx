@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { Footer } from "@/components/Footer"
 import { Navigation } from "@/components/Navigation"
 import type { PublicCampNavItem } from "@/lib/public-camps"
-import { shouldRenderSiteChrome } from "@/lib/site-chrome"
+import { shouldRenderSiteChrome, shouldShowFooterCampAlerts } from "@/lib/site-chrome"
 
 export function SiteChrome({
   children,
@@ -23,7 +23,7 @@ export function SiteChrome({
     <>
       <Navigation campItems={campItems} />
       {children}
-      <Footer />
+      <Footer hideNotifySignup={!shouldShowFooterCampAlerts(pathname)} />
     </>
   )
 }

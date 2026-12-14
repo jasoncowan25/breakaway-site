@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 
-import { shouldRenderSiteChrome } from "../lib/site-chrome.ts"
+import { shouldRenderSiteChrome, shouldShowFooterCampAlerts } from "../lib/site-chrome.ts"
 
 test("shows shared chrome on marketing and legal pages", () => {
   for (const path of [
@@ -37,5 +37,13 @@ test("keeps focused and internal routes chromeless", () => {
 test("matches chromeless prefixes only at complete route boundaries", () => {
   for (const path of ["/checkout-guide", "/waivers", "/countdown-builder", "/design-systems"]) {
     assert.equal(shouldRenderSiteChrome(path), true, path)
+  }
+})
+
+test("hides the footer camp-alert signup on the Florida trip page only", () => {
+  assert.equal(shouldShowFooterCampAlerts("/florida"), false)
+  assert.equal(shouldShowFooterCampAlerts("/florida/faq"), false)
+  for (const path of ["/", "/pickleball-camps", "/pickleball-lessons", "/floridaish"]) {
+    assert.equal(shouldShowFooterCampAlerts(path), true, path)
   }
 })
