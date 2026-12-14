@@ -16,7 +16,6 @@ import {
   FEE_CENTS,
   HST_CENTS,
   NIGHTLY_RATE_CENTS,
-  NON_REFUNDABLE_FROM,
   REFUND_DEADLINE,
   RESORT_FEE_CENTS,
   ROOM_RATE_CENTS,
@@ -37,7 +36,7 @@ type Level = "intermediate" | "intermediate_advanced" | "advanced" | "place_me"
 type RoomChoice = "own" | "shared" | "elsewhere"
 type Booker = "me" | "roommate"
 type Preference = "one_bed" | "two_beds" | "no_preference"
-type AgreementKey = "payment" | "cancellation" | "hotel" | "confirmation"
+type AgreementKey = "payment" | "cancellation" | "confirmation"
 
 const LEVELS: { value: Level; name: string; rating: string }[] = [
   { value: "intermediate", name: "Intermediate", rating: "3.0–3.5" },
@@ -110,20 +109,11 @@ const AGREEMENTS: { key: AgreementKey; text: (openPolicy: () => void) => ReactNo
     ),
   },
   {
-    key: "hotel",
-    text: () => (
-      <>
-        My hotel reservation follows Marriott&apos;s booking and cancellation policies, and I&apos;m responsible for my
-        hotel costs.
-      </>
-    ),
-  },
-  {
     key: "confirmation",
     text: () => (
       <>
-        The trip is subject to confirmation by Breakaway, including Marriott room availability. If it isn&apos;t
-        confirmed, I get a full refund of my registration fee.
+        I understand that hotel rooms are subject to availability. If Marriott is unable to accommodate me, I&apos;ll
+        receive a full refund of my pickleball registration fee.
       </>
     ),
   },
@@ -219,7 +209,7 @@ function validate(f: FormState, agreed: Record<AgreementKey, boolean>): Errors {
   if (f.phone.replace(/\D/g, "").length !== 10) e.phone = "Enter a 10-digit phone number."
   if (!clean(f.city)) e.city = "Enter your city."
   if (!clean(f.region)) e.region = "Enter your province or state."
-  if (!Object.values(agreed).every(Boolean)) e.agreements = "Tick all four boxes to continue."
+  if (!Object.values(agreed).every(Boolean)) e.agreements = "Tick all three boxes to continue."
   return e
 }
 
@@ -331,27 +321,20 @@ function PolicyModal({ onClose }: { onClose: () => void }) {
         <h3 className="policy-h">Cancellation Policy</h3>
         <p className={r.policyK}>Pickleball registration</p>
         <p className={r.policyP}>
-          <b>Free cancellation until {REFUND_DEADLINE}.</b>{" "}Cancel by then for a full refund of your $700 CAD fee and
-          the HST you paid.
+          Cancel on or before <b>{REFUND_DEADLINE}</b>{" "}for a full refund, including HST. After this date, your
+          registration is non-refundable but may be transferred to another player.
         </p>
         <p className={r.policyP}>
-          Your fee holds your spot on court, so from {NON_REFUNDABLE_FROM} it&apos;s <b>non-refundable</b>, but it&apos;s{" "}
-          <b>transferable</b>: another player can take your spot. To cancel or transfer, email{" "}
-          <a href={`mailto:${CONTACT}`}>{CONTACT}</a>{" "}with the new player&apos;s name, email and level.
+          To cancel or transfer your registration, email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
         </p>
         <p className={r.policyK}>Hotel reservation</p>
         <p className={r.policyP}>
-          <b>Free cancellation until 7 days before arrival</b>{" "}(March 14, 2027 for a March 21 arrival), subject to
-          Marriott&apos;s exact cutoff time. After that, the reservation is non-refundable. Changes and cancellations are
-          made directly with Marriott.
+          Marriott will send you a booking link following registration. Your hotel reservation is booked and paid for
+          directly with Marriott and is subject to Marriott&apos;s cancellation policy.
         </p>
         <p className={r.policyP}>
-          Cancelling one doesn&apos;t cancel the other. We recommend travel insurance.
-        </p>
-        <p className={r.policyK}>If the trip isn&apos;t confirmed</p>
-        <p className={r.policyP}>
-          The trip is subject to confirmation by Breakaway, including Marriott room availability. If it isn&apos;t
-          confirmed, you get a full refund of your registration fee.
+          If Marriott is unable to accommodate you, Breakaway will issue a{" "}
+          <b>full refund of your pickleball registration fee</b>, regardless of the date.
         </p>
         <button className="policy-done" type="button" onClick={onClose}>
           Got it
@@ -469,7 +452,6 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
   const [agreed, setAgreed] = useState<Record<AgreementKey, boolean>>({
     payment: false,
     cancellation: false,
-    hotel: false,
     confirmation: false,
   })
   const [agreedAt, setAgreedAt] = useState<Partial<Record<AgreementKey, string>>>({})
@@ -540,7 +522,6 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
       agreements: {
         paymentAcknowledgedAt: agreedAt.payment,
         cancellationAcceptedAt: agreedAt.cancellation,
-        hotelTermsAcknowledgedAt: agreedAt.hotel,
         tripConfirmationAcknowledgedAt: agreedAt.confirmation,
       },
     }
@@ -1257,7 +1238,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                 </span>
                 <span className="t">
                   <b>Free cancellation until {REFUND_DEADLINE}.</b>{" "}After that, you can transfer your spot to another
-                  player. If the trip isn&apos;t confirmed, you get a full refund of your registration fee.
+                  player. If Marriott can&apos;t accommodate you, you get a full refund of your pickleball registration fee.
                 </span>
               </div>
             </aside>
