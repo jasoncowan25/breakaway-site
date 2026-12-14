@@ -328,7 +328,7 @@ export default function FloridaPage() {
       />
       <JsonLd
         data={eventJsonLd({
-          name: "Breakaway Florida 2027: Pickleball Destination Camp",
+          name: "Florida Pickleball Getaway 2027 · Breakaway Pickleball",
           description:
             "Five days of pickleball at the Fort Lauderdale Marriott Harbor Beach Resort & Spa. Check in Sunday, March 21, pickleball March 22–26, check out Friday, March 26, 2027. 32 players in three groups by level, with pro training from Breakaway.",
           path: canonical,

@@ -46,7 +46,7 @@ export function Navigation({ campItems = EMPTY_CAMP_ITEMS }: NavigationProps) {
                   <Link href="/pickleball-camps/muskoka">Muskoka Adult Pickleball Camps</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href="/florida">Florida Destination Camp</Link>
+                  <Link href="/florida">Florida Pickleball Getaway</Link>
                 </DropdownMenuItem>
                 {campItems.map((camp) => (
                   <DropdownMenuItem key={camp.href} asChild>

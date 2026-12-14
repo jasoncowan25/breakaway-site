@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { ArrowRight, Palmtree } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-/** Two-column home page card for the Florida destination camp, styled like MuskokaHubCard. */
+/** Two-column home page card for the Florida Pickleball Getaway, styled like MuskokaHubCard. */
 export function FloridaHubCard({ className }: { className?: string }) {
   return (
     <Link
@@ -34,7 +34,7 @@ export function FloridaHubCard({ className }: { className?: string }) {
 
       <div className="flex-1 lg:flex-none p-5 md:p-6 flex flex-col justify-between">
         <div>
-          <h3 className="text-xl md:text-2xl font-bold text-primary mb-2">Florida Destination Camp</h3>
+          <h3 className="text-xl md:text-2xl font-bold text-primary mb-2">Florida Pickleball Getaway</h3>
           <p className="text-muted-foreground text-sm mb-4">
             Five days of pickleball at the Marriott Harbor Beach Resort in Fort Lauderdale
           </p>

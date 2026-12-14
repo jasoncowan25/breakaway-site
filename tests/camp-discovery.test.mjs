@@ -54,7 +54,7 @@ test("promotes the winter Kids Weekly program under the Kids filter", () => {
   )
 })
 
-test("links the Florida destination camp from related links", () => {
+test("links the Florida pickleball getaway from related links", () => {
   assert.equal(RELATED_CAMP_LINKS.some((link) => link.href === "/florida"), true)
 })
 
