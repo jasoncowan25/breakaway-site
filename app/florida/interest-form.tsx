@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 
 import s from "./florida.module.css"
+import { PHONE_PATTERN, PHONE_PLACEHOLDER, formatTripPhone } from "./phone"
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]
 const EMAIL = "hello@breakawaypickleball.ca"
@@ -149,7 +150,22 @@ export function InterestForm() {
       </label>
       <label className={s.field}>
         Phone
-        <input className={s.input} type="tel" name="phone" autoComplete="tel" required minLength={7} maxLength={40} disabled={sending} />
+        <input
+          className={s.input}
+          type="tel"
+          name="phone"
+          autoComplete="tel"
+          inputMode="tel"
+          placeholder={PHONE_PLACEHOLDER}
+          required
+          pattern={PHONE_PATTERN}
+          title="Enter a 10-digit phone number, like (416) 555-0142"
+          maxLength={20}
+          onChange={(e) => {
+            e.currentTarget.value = formatTripPhone(e.currentTarget.value)
+          }}
+          disabled={sending}
+        />
       </label>
 
       <div className={s.honeypot} aria-hidden="true">

@@ -7,6 +7,7 @@ import { loadStripe, type Stripe, type StripeElements } from "@stripe/stripe-js"
 
 import { Icon } from "@/components/Icon"
 import r from "./register.module.css"
+import { PHONE_PLACEHOLDER, formatTripPhone } from "../phone"
 import {
   BLOCK_CHECK_IN,
   BLOCK_CHECK_OUT,
@@ -212,7 +213,7 @@ function validate(f: FormState, agreed: Record<AgreementKey, boolean>): Errors {
   if (!clean(f.firstName)) e.firstName = "Enter your first name."
   if (!clean(f.lastName)) e.lastName = "Enter your last name."
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = "Enter a valid email address."
-  if (f.phone.replace(/\D/g, "").length < 7) e.phone = "Enter your phone number."
+  if (f.phone.replace(/\D/g, "").length !== 10) e.phone = "Enter a 10-digit phone number."
   if (!clean(f.city)) e.city = "Enter your city."
   if (!clean(f.region)) e.region = "Enter your province or state."
   if (!Object.values(agreed).every(Boolean)) e.agreements = "Tick all four boxes to continue."
@@ -679,7 +680,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
         inputMode={opts.inputMode}
         placeholder={opts.placeholder}
         value={f[key]}
-        onChange={(e) => set(key, e.target.value as never)}
+        onChange={(e) => set(key, (key === "phone" ? formatTripPhone(e.target.value) : e.target.value) as never)}
         aria-invalid={errors[key] ? true : undefined}
         aria-describedby={errors[key] ? `fl-${key}-error` : undefined}
       />
@@ -1058,7 +1059,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                         </div>
                         <div className="field-row">
                           {input("email", "Email", { type: "email", autoComplete: "email", inputMode: "email" })}
-                          {input("phone", "Phone", { type: "tel", autoComplete: "tel", inputMode: "tel" })}
+                          {input("phone", "Phone", { type: "tel", autoComplete: "tel", inputMode: "tel", placeholder: PHONE_PLACEHOLDER })}
                         </div>
                         <div className="field-row">
                           {input("city", "City", { autoComplete: "address-level2" })}
