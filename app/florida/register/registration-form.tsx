@@ -85,7 +85,7 @@ const AGREEMENTS: { key: AgreementKey; text: (openPolicy: () => void) => ReactNo
     text: () => (
       <>
         I&apos;m paying <b>$700 CAD + HST ({money(TOTAL_TODAY_CENTS)} CAD)</b>{" "}today for pickleball only. My hotel will be
-        booked and paid separately with Marriott.
+        booked and paid later with Marriott.
       </>
     ),
   },
