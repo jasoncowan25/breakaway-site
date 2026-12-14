@@ -286,7 +286,7 @@ const FAQ: { question: string; answer: string; withEmail?: boolean }[] = [
   {
     question: "Can I stay somewhere else and come just for the pickleball?",
     answer:
-      "Yes. You can register for the pickleball only and book your own place to stay. Tick “I'm staying elsewhere” on the registration form and we'll send you pickleball-only pricing.",
+      "Yes. You can register for the pickleball only and book your own place to stay. Choose “Staying elsewhere” when you register and you only pay for the pickleball.",
   },
   {
     question: "Can I do my own thing outside of pickleball?",

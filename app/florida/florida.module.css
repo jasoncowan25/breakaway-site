@@ -1129,25 +1129,6 @@
   color: var(--body);
 }
 
-.stayOption {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--body);
-  cursor: pointer;
-}
-
-.stayOption input {
-  width: 18px;
-  height: 18px;
-  margin: 1px 0 0;
-  flex: none;
-  accent-color: var(--navy);
-}
-
 .row2 {
   display: flex;
   flex-wrap: wrap;

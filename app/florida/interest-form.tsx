@@ -9,7 +9,7 @@ const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "ut
 const EMAIL = "hello@breakawaypickleball.ca"
 
 type Level = "intermediate" | "intermediate_advanced" | "advanced"
-type Done = { firstName: string; email: string; level: Level; pickleballOnly: boolean }
+type Done = { firstName: string; email: string; level: Level }
 
 const LEVELS: { value: Level; name: string; note: string }[] = [
   { value: "intermediate", name: "Intermediate", note: "Rated 3.0–3.5 · 16 spots" },
@@ -49,11 +49,10 @@ export function InterestForm() {
     const level = get("level") as Level
     const firstName = get("firstName")
     const email = get("email")
-    const pickleballOnly = fd.get("pickleballOnly") === "on"
 
     // Bots fill every field; people never see this one.
     if (get("company")) {
-      setDone({ firstName, email, level, pickleballOnly })
+      setDone({ firstName, email, level })
       return
     }
 
@@ -70,7 +69,6 @@ export function InterestForm() {
           email,
           phone: get("phone"),
           goodFit: fd.get("agree") === "on",
-          pickleballOnly,
           source: utm.current.utm_source || "florida_page",
           utm: utm.current,
           referrer: referrer.current || null,
@@ -80,7 +78,7 @@ export function InterestForm() {
       if (!res.ok || !data?.ok) throw new Error("Request failed")
       form.reset()
       setStatus("idle")
-      setDone({ firstName, email, level, pickleballOnly })
+      setDone({ firstName, email, level })
     } catch {
       setStatus("error")
     }
@@ -99,7 +97,7 @@ export function InterestForm() {
         <h3 className={s.doneTitle}>You&apos;re on the list.</h3>
         <p className={s.doneBody}>
           Thanks{done.firstName ? `, ${done.firstName}` : ""}. We&apos;ll email{" "}
-          {done.pickleballOnly ? "pickleball-only pricing" : "pricing"} for the {label} group
+          pricing for the {label} group
           {done.email ? ` to ${done.email}` : ""} shortly.
         </p>
         <button type="button" className={s.again} onClick={() => setDone(null)}>
@@ -126,12 +124,6 @@ export function InterestForm() {
             </label>
           ))}
         </div>
-        <label className={s.stayOption}>
-          <input type="checkbox" name="pickleballOnly" />
-          <span>
-            I&apos;m staying elsewhere. Register me for the pickleball only.
-          </span>
-        </label>
       </fieldset>
 
       <div className={s.row2}>
