@@ -1,0 +1,1044 @@
+/* Breakaway Florida 2027 — early bird registration page.
+   Builds on ../florida.module.css (shared tokens, hero, facts, form inputs). */
+
+.page {
+  --navy-deep: #0a2a46;
+  --wash-blue: #f6f9fc;
+  --line-blue: #e3ebf2;
+  --lime-50: #f7fee7;
+  --lime-200: #d9f99d;
+}
+
+.heroTagline {
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--lime);
+  letter-spacing: -0.01em;
+}
+
+/* ── Section scaffolding ──────────────────────────────────────── */
+
+.section {
+  padding: clamp(72px, 9vw, 104px) 0 clamp(64px, 8vw, 96px);
+}
+
+.sectionWash {
+  background: var(--wash);
+  padding: clamp(64px, 8vw, 96px) 0;
+}
+
+.stack40 {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cardEyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lime-700);
+}
+
+.cardHeading {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.fine {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.checkIcon,
+.xIcon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.checkIcon {
+  background: rgba(144, 209, 35, 0.22);
+  color: var(--lime-700);
+}
+
+.xIcon {
+  background: #f3f4f6;
+  color: var(--muted);
+}
+
+.bulletList,
+.checkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bulletList li,
+.checkList li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+.bulletList strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ── Pickleball experience ────────────────────────────────────── */
+
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: flex-start;
+}
+
+.splitMain {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.priceTag {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.priceBig {
+  font-size: clamp(44px, 6vw, 60px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+}
+
+.priceUnit {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--body);
+}
+
+.checkList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 14px 28px;
+}
+
+.checkList li {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.scheduleNote {
+  border-left: 4px solid var(--lime);
+  padding: 4px 0 4px 16px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--body);
+}
+
+.scheduleDates {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.levelsCard {
+  flex: 1 1 340px;
+  min-width: 0;
+  background: var(--navy);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: clamp(24px, 4vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 24px 40px -24px rgba(18, 74, 122, 0.55);
+}
+
+.levelsCard .cardHeading {
+  color: #ffffff;
+}
+
+.levelsCard > p:first-child {
+  color: var(--lime);
+}
+
+.levelList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.levelList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.levelListName {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.levelListRating {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+
+.levelCap {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.82);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 16px;
+}
+
+/* ── Stay ─────────────────────────────────────────────────────── */
+
+.stayHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(28px, 5vw, 56px);
+  align-items: stretch;
+  margin-bottom: clamp(32px, 5vw, 48px);
+}
+
+.stayFigure {
+  flex: 1 1 420px;
+  min-width: 0;
+  position: relative;
+  min-height: clamp(240px, 40vw, 400px);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--line);
+  margin: 0;
+}
+
+.stayIntro {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+
+.stayDates {
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stayDates div {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.stayDates dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stayDates dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.35;
+}
+
+.stayGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.rateCard,
+.includedCard {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(22px, 4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 24px -18px rgba(18, 74, 122, 0.25);
+}
+
+.rateTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.rateTable th,
+.rateTable td {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+
+.rateTable th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--body);
+}
+
+.rateTable td {
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.rateSubtotal th,
+.rateSubtotal td {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.rateTotal th,
+.rateTotal td {
+  border-bottom: 0;
+  padding-top: 14px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.shareBox,
+.elsewhereBox {
+  background: var(--lime-50);
+  border: 1px solid var(--lime-200);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+.elsewhereBox {
+  background: var(--wash-blue);
+  border-color: var(--line-blue);
+}
+
+.shareTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.shareAmount {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+/* ── Cost ─────────────────────────────────────────────────────── */
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 20px;
+}
+
+.option {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #ffffff;
+}
+
+.optionFeatured {
+  border: 2px solid var(--navy);
+  box-shadow: 0 20px 32px -24px rgba(18, 74, 122, 0.5);
+}
+
+.optionLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lime-700);
+}
+
+.optionTitle {
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px !important;
+}
+
+.optionCad,
+.optionUsd {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.optionCad span,
+.optionUsd span {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.optionUsd {
+  color: var(--navy);
+}
+
+.optionPlus {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--lime-600);
+  line-height: 1;
+}
+
+.optionNote {
+  margin-top: auto !important;
+  padding-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+.costGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.important {
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: clamp(22px, 4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.important strong {
+  color: #ffffff;
+}
+
+.importantTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.notIncluded {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(22px, 4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.notIncluded .bulletList li {
+  font-size: 15px;
+}
+
+/* ── How it works ─────────────────────────────────────────────── */
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 20px;
+}
+
+.stepNum {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.howNotes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* ── Register ─────────────────────────────────────────────────── */
+
+.registerSection {
+  background: var(--navy);
+  padding: clamp(64px, 8vw, 96px) 0;
+}
+
+.registerHead {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 32px;
+  }
+}
+
+.formCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.stepCard {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: clamp(20px, 4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.18), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+  scroll-margin-top: 96px;
+}
+
+.stepHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.stepBadge {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.subStep {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--wash-blue);
+  border: 1px solid var(--line-blue);
+}
+
+.prefGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 10px;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.fieldError {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #b91c1c;
+}
+
+.page [aria-invalid="true"] {
+  border-color: #dc2626;
+}
+
+.textarea {
+  min-height: 92px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #ffffff;
+  width: 100%;
+  resize: vertical;
+}
+
+.textarea:focus {
+  border-color: var(--navy);
+}
+
+.hint {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.agreements {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.dueToday {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.dueLabel {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.dueBreakdown {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 2px !important;
+}
+
+.dueAmount {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.payment {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  scroll-margin-top: 96px;
+}
+
+.payButton {
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.payButton:hover {
+  background: #a3e635;
+}
+
+.payButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--body);
+}
+
+/* ── Summary ──────────────────────────────────────────────────── */
+
+.summaryAside {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .summaryAside {
+    display: block;
+    position: sticky;
+    top: 96px;
+  }
+
+  .summaryInline {
+    display: none;
+  }
+}
+
+.summary {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.18), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+  border-top: 4px solid var(--lime);
+}
+
+.sumTitle {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.sumBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.sumHeading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lime-700);
+}
+
+.sumMeta {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--body);
+  margin-bottom: 4px !important;
+}
+
+.sumNightly {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  background: var(--wash-blue);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.sumLine,
+.sumTotal {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sumLine span:first-child {
+  color: var(--body);
+}
+
+.sumLine span:last-child {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.sumTotal {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed #d1d5db;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.sumTotal span:last-child {
+  white-space: nowrap;
+  text-transform: none;
+}
+
+.sumNote {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+.sumPaid {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.sumFoot {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* ── Cancellation policy (inside step 4) ──────────────────────── */
+
+.policyWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.policyIntro {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--body);
+}
+
+.policyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+}
+
+.policy {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--body);
+}
+
+.policy p,
+.policy h4 {
+  margin: 0;
+}
+
+.policyTitle {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.policyNote {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ── Confirmation page ────────────────────────────────────────── */
+
+.confirmSection {
+  background: var(--wash);
+  padding: clamp(48px, 7vw, 88px) 0 clamp(64px, 8vw, 104px);
+  min-height: 70vh;
+}
+
+.confirmCard {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: clamp(28px, 5vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-shadow: 0 24px 40px -28px rgba(18, 74, 122, 0.45);
+  border-top: 6px solid var(--lime);
+}
+
+.confirmIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  background: rgba(144, 209, 35, 0.22);
+  color: var(--lime-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmTitle {
+  font-size: clamp(32px, 5vw, 44px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+.confirmLead {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.paidBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--wash-blue);
+  border: 1px solid var(--line-blue);
+}
+
+.paidAmount {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.nextList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: next;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nextList li {
+  counter-increment: next;
+  display: flex;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--body);
+}
+
+.nextList li::before {
+  content: counter(next);
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notice {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+.signoff {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--body);
+}
+
+.signoff strong {
+  display: block;
+  color: var(--navy);
+}
+
+@media (max-width: 560px) {
+  .stayDates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
