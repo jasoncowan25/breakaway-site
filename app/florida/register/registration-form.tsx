@@ -121,7 +121,10 @@ const AGREEMENTS: { key: AgreementKey; text: (openPolicy: () => void) => ReactNo
   {
     key: "confirmation",
     text: () => (
-      <>The trip is subject to final confirmation by Breakaway. If it doesn&apos;t go ahead, I get a full refund.</>
+      <>
+        The trip is subject to confirmation by Breakaway, including Marriott room availability. If it isn&apos;t
+        confirmed, I get a full refund of my registration fee.
+      </>
     ),
   },
 ]
@@ -344,6 +347,11 @@ function PolicyModal({ onClose }: { onClose: () => void }) {
         </p>
         <p className={r.policyP}>
           Cancelling one doesn&apos;t cancel the other. We recommend travel insurance.
+        </p>
+        <p className={r.policyK}>If the trip isn&apos;t confirmed</p>
+        <p className={r.policyP}>
+          The trip is subject to confirmation by Breakaway, including Marriott room availability. If it isn&apos;t
+          confirmed, you get a full refund of your registration fee.
         </p>
         <button className="policy-done" type="button" onClick={onClose}>
           Got it
@@ -1249,7 +1257,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                 </span>
                 <span className="t">
                   <b>Free cancellation until {REFUND_DEADLINE}.</b>{" "}After that, you can transfer your spot to another
-                  player. If the trip doesn&apos;t go ahead, you get a full refund.
+                  player. If the trip isn&apos;t confirmed, you get a full refund of your registration fee.
                 </span>
               </div>
             </aside>
