@@ -74,7 +74,7 @@ const RESORT_FEE_INCLUDES = [
 
 const NOT_INCLUDED = [
   "Flights and airport transfers. A taxi from Fort Lauderdale airport (FLL) is about $20–25 USD each way.",
-  "Parking: valet $65 USD or self-parking $59 USD per night, plus 7% sales tax.",
+  "Parking: valet $65 USD or self-parking $59 USD per night, plus tax.",
   "Meals and drinks.",
   "Spa services, extra activities and personal expenses.",
   "Travel insurance (recommended).",
@@ -893,7 +893,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                         </fieldset>
                         <p className={r.rate}>
                           Group rate, March 21–26, 2027: {money(ROOM_RATE_CENTS)} room + {money(RESORT_FEE_CENTS)} resort
-                          fee = <b>{money(NIGHTLY_RATE_CENTS)} USD per night, plus tax</b> (currently 13%).
+                          fee = <b>{money(NIGHTLY_RATE_CENTS)} USD per night, plus tax</b>.
                         </p>
                         <p className={r.fact}>
                           <Icon name="check" size={15} strokeWidth={3} />
