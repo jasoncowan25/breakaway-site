@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Register | Breakaway Florida 2027",
-  description: "Early bird registration for Breakaway Florida 2027, March 22–26, 2027 in Fort Lauderdale.",
+  description: "Early bird registration for Breakaway Florida 2027, March 21–26, 2027 in Fort Lauderdale (check in March 21, pickleball March 22–26).",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 }
 

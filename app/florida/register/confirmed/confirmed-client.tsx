@@ -135,7 +135,8 @@ export function ConfirmedClient() {
       <div className="success-camp">
         <span className="eb">Early bird registration</span>
         <div className="nm">Breakaway Florida 2027</div>
-        <div className="wc">March 22–26, 2027 · Marriott Harbor Beach, Fort Lauderdale</div>
+        <div className="wc">March 21–26, 2027 · Marriott Harbor Beach, Fort Lauderdale</div>
+        <div className="wc">Check in Sunday, March 21 · Pickleball March 22–26 · Check out Friday, March 26</div>
       </div>
 
       <div className="success-facts">

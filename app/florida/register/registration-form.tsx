@@ -403,9 +403,19 @@ function PanelHead() {
             <Icon name="cal" size={15} />
           </span>
           <span>
+            <span className="k">Check in → Check out</span>
+            <br />
+            <span className="v">Sun, March 21 → Fri, March 26, 2027</span>
+          </span>
+        </div>
+        <div className="m">
+          <span className="ico">
+            <Icon name="cal" size={15} />
+          </span>
+          <span>
             <span className="k">Pickleball</span>
             <br />
-            <span className="v">March 22–26, 2027</span>
+            <span className="v">Mon–Fri, March 22–26</span>
           </span>
         </div>
         <div className="m">
@@ -1166,7 +1176,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                     <div className="r">
                       <Icon name="cal" size={15} />
                       <span>
-                        <b>March 22–26, 2027</b> · five mornings
+                        <b>March 21–26, 2027</b> · pickleball March 22–26
                       </span>
                     </div>
                     <div className="r">

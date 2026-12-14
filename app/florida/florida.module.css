@@ -490,7 +490,8 @@
 }
 
 .day {
-  flex: 1 1 52px;
+  flex: 1 1 0;
+  min-width: 0;
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -520,6 +521,11 @@
   border-color: #c8ccd2;
 }
 
+.dayArrive {
+  background: #f7fee7;
+  border-color: #d9f99d;
+}
+
 .dayOptional .dayNum {
   color: var(--muted);
 }
@@ -532,7 +538,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #568220;
-  white-space: nowrap;
+  line-height: 1.2;
 }
 
 .daysNote {

@@ -11,14 +11,14 @@ import s from "./florida.module.css"
 const canonical = "/florida"
 const TITLE = "Breakaway Florida 2027 | 5 Days Of Pickleball In Fort Lauderdale"
 const DESCRIPTION =
-  "Five days of pickleball at the Fort Lauderdale Marriott Harbor Beach Resort & Spa, March 22–26, 2027. 32 players in three groups by level, pro training from Breakaway on 3 of 5 days. Register your interest for pricing."
+  "Five days of pickleball at the Fort Lauderdale Marriott Harbor Beach Resort & Spa, March 21–26, 2027: check in Sunday, March 21, pickleball March 22–26, check out Friday, March 26. 32 players in three groups by level, pro training from Breakaway on 3 of 5 days. Register your interest for pricing."
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical },
   openGraph: {
-    title: "Breakaway Florida · March 22–26, 2027",
+    title: "Breakaway Florida · March 21–26, 2027",
     description:
       "Five days of pickleball at an oceanfront resort in Fort Lauderdale. 32 players in three groups by level, with pro training from Breakaway.",
     url: canonical,
@@ -136,7 +136,7 @@ const P = {
 /* ── Content ───────────────────────────────────────────────────── */
 
 const FACTS = [
-  { icon: P.calendar, label: "When", value: "March 22–26, 2027", note: "Monday to Thursday, plus optional Friday morning play" },
+  { icon: P.calendar, label: "When", value: "March 21–26, 2027", note: "Check in Sun, Mar 21 · Pickleball Mon–Fri · Check out Fri, Mar 26" },
   { icon: P.pin, label: "Where", value: "Fort Lauderdale, Florida", note: "Marriott Harbor Beach Resort & Spa" },
   { icon: P.users, label: "The Group", value: "32 Players", note: "Three groups, split by level" },
   { icon: P.award, label: "The Format", value: "Mornings On Court", note: "Then more pickleball or free time, your call" },
@@ -193,12 +193,13 @@ const SCHEDULE = [
   { icon: P.sun, time: "Rest Of The Day", title: "Enjoy The Stay", body: "Beach, pool, spa and dinner by the ocean." },
 ]
 
-const DAYS: { name: string; num: string; optional?: boolean }[] = [
+const DAYS: { name: string; num: string; optional?: boolean; arrive?: boolean; tag?: string }[] = [
+  { name: "Sun", num: "21", arrive: true, tag: "Check in" },
   { name: "Mon", num: "22" },
   { name: "Tue", num: "23" },
   { name: "Wed", num: "24" },
   { name: "Thu", num: "25" },
-  { name: "Fri", num: "26", optional: true },
+  { name: "Fri", num: "26", optional: true, tag: "Check out" },
 ]
 
 const RESORT_FACTS = [
@@ -230,7 +231,7 @@ const HOW = [
   {
     icon: P.bed,
     title: "Full Dates, With Or Without A Room",
-    body: "The group stay runs Sunday, March 21 to Friday, March 26. Staying somewhere else? You can register for the pickleball only. Partial dates only work if we can fill your spot on the days you'd miss.",
+    body: "Check in Sunday, March 21 and check out Friday, March 26, 5 nights. Staying somewhere else? You can register for the pickleball only. Partial dates only work if we can fill your spot on the days you'd miss.",
   },
   {
     icon: P.users,
@@ -242,6 +243,11 @@ const HOW = [
 const EMAIL = "hello@breakawaypickleball.ca"
 
 const FAQ: { question: string; answer: string; withEmail?: boolean }[] = [
+  {
+    question: "What are the trip dates?",
+    answer:
+      "March 21–26, 2027. Arrive and check in Sunday, March 21. Pickleball runs Monday, March 22 to Friday, March 26, with Friday an optional morning session. Check out Friday, March 26.",
+  },
   {
     question: "Can I share a room with another player?",
     answer: "Yes. Sharing a room with another player cuts your room cost in half.",
@@ -436,18 +442,18 @@ export default function FloridaPage() {
               ))}
             </ol>
             <div className={s.stack12}>
-              <ul className={s.days} aria-label="Days of play">
+              <ul className={s.days} aria-label="Your week, March 21 to 26">
                 {DAYS.map((d) => (
-                  <li key={d.name} className={d.optional ? `${s.day} ${s.dayOptional}` : s.day}>
+                  <li key={d.name} className={d.arrive ? `${s.day} ${s.dayArrive}` : d.optional ? `${s.day} ${s.dayOptional}` : s.day}>
                     <span className={s.dayName}>{d.name}</span>
                     <span className={s.dayNum}>{d.num}</span>
-                    {d.optional && <span className={s.dayTag}>Optional AM</span>}
+                    {d.tag && <span className={s.dayTag}>{d.tag}</span>}
                   </li>
                 ))}
               </ul>
               <p className={s.daysNote}>
-                Play Monday to Thursday, plus optional morning play on Friday, March 26. Pro training on 3 days, games
-                every day.
+                Arrive and check in Sunday, March 21. Play Monday to Thursday, plus optional morning play on Friday, March
+                26 before you check out. Pro training on 3 days, games every day.
               </p>
             </div>
           </div>
@@ -536,7 +542,7 @@ export default function FloridaPage() {
       <section id="register" className={`${s.register} ${s.anchor}`}>
         <div className={`${s.container} ${s.registerInner}`}>
           <div className={s.registerPitch}>
-            <span className={s.registerEyebrow}>Breakaway Florida · March 22–26, 2027</span>
+            <span className={s.registerEyebrow}>Breakaway Florida · March 21–26, 2027</span>
             <h2 className={s.registerTitle}>Register Your Interest, Get Pricing</h2>
             <p className={s.registerLead}>
               Pick your level and we&apos;ll send pricing and next steps. 32 spots, and we expect them to go quickly.
