@@ -55,13 +55,13 @@ const PICKLEBALL_INCLUDES = [
   "Five mornings of organized play, two hours each morning",
   "Professional coaching on 3 days",
   "Reserved pickleball courts",
+  "One hour of additional court booking time per hotel room, per day",
   "Groups by level, with organized games and rotations",
   "Prizes and giveaways",
   "The Breakaway team on site all week",
 ]
 
 const RESORT_FEE_INCLUDES = [
-  "One hour of additional court booking time per room, per day",
   "One beach chair per guest, per day",
   "One-hour water sports rental per day for up to two people: surfboard, paddleboard, boogie board or kayak (weather permitting)",
   "Two fitness classes per day (reservation required)",
