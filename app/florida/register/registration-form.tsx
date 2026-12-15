@@ -315,7 +315,11 @@ function PolicyModal({ onClose }: { onClose: () => void }) {
         <p className={r.policyK}>Hotel reservation</p>
         <p className={r.policyP}>
           Marriott will send the hotel reservation link once the rooms are allocated. Your hotel reservation is booked
-          and paid for directly with Marriott and is subject to Marriott&apos;s cancellation policy.
+          and paid for directly with Marriott.
+        </p>
+        <p className={r.policyP}>
+          <b>Free cancellation until 7 days before arrival</b>{" "}(March 14, 2027 for a March 21 check-in). After that,
+          the reservation is non-refundable. Changes and cancellations are made directly with Marriott.
         </p>
         <p className={r.policyP}>
           If Marriott is unable to accommodate you, Breakaway will issue a{" "}
