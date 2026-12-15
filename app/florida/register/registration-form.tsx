@@ -321,10 +321,6 @@ function PolicyModal({ onClose }: { onClose: () => void }) {
           <b>Free cancellation until 7 days before arrival</b>{" "}(March 14, 2027 for a March 21 check-in). After that,
           the reservation is non-refundable. Changes and cancellations are made directly with Marriott.
         </p>
-        <p className={r.policyP}>
-          If Marriott is unable to accommodate you, Breakaway will issue a{" "}
-          <b>full refund of your pickleball registration fee</b>, regardless of the date.
-        </p>
         <button className="policy-done" type="button" onClick={onClose}>
           Got it
         </button>
@@ -1195,7 +1191,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                 </span>
                 <span className="t">
                   <b>Free cancellation until {REFUND_DEADLINE}.</b>{" "}After that, you can transfer your spot to another
-                  player. If Marriott can&apos;t accommodate you, we&apos;ll refund your pickleball fee in full.
+                  player.
                 </span>
               </div>
             </aside>
