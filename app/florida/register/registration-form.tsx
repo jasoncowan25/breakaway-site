@@ -50,10 +50,10 @@ const PREFERENCES: { value: Preference; label: string }[] = [
 ]
 
 const PICKLEBALL_INCLUDES = [
-  "Five mornings of organized play, two hours each morning",
+  "Five two-hour morning sessions, with optional play on Friday",
   "Professional coaching on 3 days",
   "Reserved pickleball courts",
-  "One hour of additional court booking time per hotel room, per day",
+  "One extra hour of court time per hotel room per day, subject to availability",
   "Groups by level, with organized games and rotations",
   "Prizes and giveaways",
   "The Breakaway team on site all week",
