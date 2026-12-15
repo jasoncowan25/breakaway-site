@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Filter } from "lucide-react"
 import { usePathname, useSearchParams } from "next/navigation"
-import { readCampFilterState, writeCampFilterState, type CampFilterState } from "@/lib/camp-filter-state"
+import { CAMP_LOCATIONS, readCampFilterState, writeCampFilterState, type CampFilterState } from "@/lib/camp-filter-state"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import type { PublicCampCard } from "@/lib/public-camps"
 import type { MuskokaCamp } from "@/lib/muskoka-camps"
@@ -43,7 +43,7 @@ function FilterSidebar({ selectedLocations, selectedSkillLevels, selectedFormats
           <AccordionTrigger className="text-sm font-semibold">Locations</AccordionTrigger>
           <AccordionContent>
             <div className="space-y-3">
-              {["Toronto & GTA", "Muskoka"].map((location) => (
+              {CAMP_LOCATIONS.map((location) => (
                 <div key={location} className="flex items-center space-x-2">
                   <Checkbox
                     id={`${idPrefix}-location-${encodeURIComponent(location)}`}
@@ -181,7 +181,7 @@ function CampsPageContent({
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-primary mb-2">Pickleball Camps</h1>
           <p className="text-muted-foreground">
-            Discover upcoming pickleball camps and clinics across Toronto, the GTA & Muskoka
+            Discover upcoming pickleball camps and clinics across Toronto, the GTA, Muskoka & Florida
           </p>
           <div className="mt-4 grid gap-2 text-sm sm:flex sm:flex-wrap sm:gap-x-4">
             {RELATED_CAMP_LINKS.map((item) => (

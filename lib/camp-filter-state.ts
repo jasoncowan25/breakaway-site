@@ -3,7 +3,10 @@ import { CAMP_SKILL_FILTERS, type CampFilters } from "./camp-discovery.ts"
 const LOCATION_KEYS = {
   "toronto-gta": "Toronto & GTA",
   muskoka: "Muskoka",
+  florida: "Florida",
 } as const
+
+export const CAMP_LOCATIONS = Object.values(LOCATION_KEYS)
 
 export type CampFilterState = CampFilters & { view: "upcoming" | "completed" }
 

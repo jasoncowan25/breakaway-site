@@ -56,3 +56,10 @@ test("clearing filters removes their URL keys and restores upcoming view", () =>
   })
   assert.equal(query, "utm_source=qa")
 })
+
+test("Florida works on its own and alongside other locations", () => {
+  const state = read("location=florida&skill=4.0%2B&format=Camp")
+  assert.deepEqual(state.locations, ["Florida"])
+  assert.deepEqual(read(writeCampFilterState("", state)), state)
+  assert.deepEqual(read("location=muskoka&location=florida").locations, ["Muskoka", "Florida"])
+})
