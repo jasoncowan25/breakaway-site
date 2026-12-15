@@ -156,12 +156,12 @@ const INCLUDED = [
   {
     icon: P.activity,
     title: "Daily Game Play By Level",
-    body: "Two hours on court every morning. Each of the three groups plays separately, and most of the week is game play.",
+    body: "Play two hours each morning with your group. Friday’s session is optional.",
   },
   {
     icon: P.sun,
     title: "Optional Afternoon Court Time",
-    body: "Want more court time? Extra court reservations are available after lunch. Or head for the beach.",
+    body: "Hotel guests can book extra court time up to seven days ahead, subject to availability.",
   },
 ]
 
@@ -189,7 +189,7 @@ const SCHEDULE = [
     title: "Intermediate-Advanced & Advanced Groups",
     body: "Two separate groups of 8 players. Game play, plus 1 hour of pro training from Breakaway on 3 of the 5 days.",
   },
-  { icon: P.users, time: "After Lunch", title: "Optional Court Time", body: "Additional court reservations are available for anyone who wants more play." },
+  { icon: P.users, time: "After Lunch", title: "Optional Court Time", body: "Hotel guests can book extra court time, subject to availability." },
   { icon: P.sun, time: "Rest Of The Day", title: "Enjoy The Stay", body: "Beach, pool, spa and dinner by the ocean." },
 ]
 
@@ -231,7 +231,7 @@ const HOW = [
   {
     icon: P.bed,
     title: "Full Dates, With Or Without A Room",
-    body: "Check in Sunday, March 21 and check out Friday, March 26, 5 nights. Staying somewhere else? You can register for the pickleball only. Partial dates only work if we can fill your spot on the days you'd miss.",
+    body: "Check in Sunday, March 21 and check out Friday, March 26, 5 nights. Staying somewhere else? You can register for the pickleball only. Friday play is optional. Other partial dates depend on us filling your spot.",
   },
   {
     icon: P.users,
@@ -260,12 +260,12 @@ const FAQ: { question: string; answer: string; withEmail?: boolean }[] = [
   {
     question: "When do I need to register by?",
     answer:
-      "As soon as you can. Spots will go quickly, so register your interest now and we'll follow up with pricing and next steps.",
+      "Early bird registration closes December 27, 2026. Register your interest for pricing and a link to sign up. Payment secures your pickleball spot.",
   },
   {
     question: "Can I come for only some of the days?",
     answer:
-      "Possibly. Every group needs full courts every day, so partial dates are only approved if we can find another player to take your spot on the days you'd miss. Register your interest, then email hello@breakawaypickleball.ca with the days you can make, and we'll let you know if it works.",
+      "Friday play is optional. For other partial dates, email hello@breakawaypickleball.ca. We can approve them only if we can fill your spot on the days you’ll miss.",
     withEmail: true,
   },
   {
@@ -281,7 +281,7 @@ const FAQ: { question: string; answer: string; withEmail?: boolean }[] = [
   {
     question: "What's the cancellation policy?",
     answer:
-      "Registering your interest is no commitment. We'll share the cancellation policy and payment amounts before you book.",
+      "Cancel by January 27, 2027 for a full pickleball refund, including HST. After that, your spot is non-refundable but transferable. Hotel cancellations are handled directly by Marriott. Cancel at least seven days before arrival to avoid charges.",
   },
   {
     question: "Can I stay somewhere else and come just for the pickleball?",
@@ -390,7 +390,7 @@ export default function FloridaPage() {
           <div className={`${s.stack12} ${s.sectionHead}`}>
             <span className={s.eyebrow}>What&apos;s Included</span>
             <h2 className={s.h2}>Play All Week. Train With A Pro. Stay On The Beach.</h2>
-            <p className={s.lead}>Your spot covers the play and the stay. Bring your paddle and book your flight.</p>
+            <p className={s.lead}>Five mornings of pickleball, three days of pro coaching and exclusive hotel rates. Stay with us or join us just for pickleball.</p>
           </div>
           <div className={s.cards4}>
             {INCLUDED.map((c) => (
