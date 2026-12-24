@@ -46,11 +46,11 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   return {
     title: "Kids Weekly Pickleball Camp Toronto | Winter 2027",
     description:
-      "Weekly pickleball sessions for kids ages 9–17. Mondays or Thursdays at The JAR Pickleball Club in Toronto, or Tuesdays at The Picklr Toronto West in Etobicoke.",
+      "Weekly pickleball sessions for kids ages 9–17. Mondays or Thursdays at The JAR Pickleball Club in Toronto.",
     alternates: { canonical },
     openGraph: {
       title: "Kids Weekly Pickleball Camp — Winter 2027",
-      description: "Weekly pro-led coaching for ages 9–17 in Toronto and Etobicoke.",
+      description: "Weekly pro-led coaching for ages 9–17 in Toronto.",
       url: canonical,
       images: [image],
     },

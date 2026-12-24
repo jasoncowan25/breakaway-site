@@ -75,11 +75,11 @@ export const STATIC_PUBLIC_CAMP_CARDS: PublicCampCard[] = [
     date: "Weekly programs · Jan 4–Apr 19, 2027",
     sortDate: "2027-01-04",
     endDate: "2027-04-19",
-    location: "The JAR & The Picklr Toronto West",
+    location: "The JAR Pickleball Club",
     locationFilter: "Toronto & GTA",
     format: "Camp",
     skillLevel: "Kids",
-    price: "From $520",
+    price: "From $560",
     image: "/images/kids-weekly/kids-camp-joey.jpg",
     badges: [
       { text: "Winter 2027", variant: "accent" },

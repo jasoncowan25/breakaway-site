@@ -8,7 +8,7 @@ export const KIDS_WEEKLY_LANDING_PATH =
 const JAR = { venue: "The JAR Pickleball Club", city: "Toronto, ON", venueShort: "The JAR" } as const
 const PICKLR_WEST = { venue: "The Picklr Toronto West", city: "Etobicoke, ON", venueShort: "Picklr West" } as const
 
-/** Winter 2027: three All Skill Levels nights across two clubs. */
+/** Winter 2027 program definitions, including the closed Tuesday option for legacy routing. */
 export const KIDS_WEEKLY_PROGRAMS = {
   jarMon: {
     slug: "toronto-kids-weekly-pickleball-camp-jan-4-2027",
@@ -50,15 +50,18 @@ export const KIDS_WEEKLY_PROGRAMS = {
 
 export type KidsWeeklyProgramKey = keyof typeof KIDS_WEEKLY_PROGRAMS
 
-/** Landing-page order: by weekday. */
+/** Open public programs only, in weekday order. The Tuesday series is closed to new sales. */
 export const KIDS_WEEKLY_PROGRAM_KEYS: readonly KidsWeeklyProgramKey[] = [
   "jarMon",
-  "picklrTue",
   "jarThu",
 ]
 
 /** The booking card opens on the first night of the week. */
 export const KIDS_WEEKLY_DEFAULT_PROGRAM: KidsWeeklyProgramKey = "jarMon"
+
+export function isClosedKidsWeeklyRegistrationSlug(slug: string | null | undefined) {
+  return slug === KIDS_WEEKLY_PROGRAMS.picklrTue.slug
+}
 
 export const KIDS_WEEKLY_PROGRAM_SLUGS = Object.values(KIDS_WEEKLY_PROGRAMS).map(
   (program) => program.slug,
@@ -204,7 +207,8 @@ export function buildKidsWeeklyProgram(
     ? formatRecurringCampDates(camp.sessionDates, camp.sessionLabel)
     : null
   const soldOut = Boolean(camp?.isSoldOut || camp?.spotsLeft === 0)
-  const unavailable = !camp || !recurring || camp.basePriceCents == null
+  const closed = isClosedKidsWeeklyRegistrationSlug(config.slug)
+  const unavailable = closed || !camp || !recurring || camp.basePriceCents == null
   const capacity = camp?.capacity ?? config.capacity
   const sessionCount = camp?.sessionDates?.length ?? 0
 
@@ -256,7 +260,9 @@ export function buildKidsWeeklyProgram(
       ...track.includes,
     ],
     ctaDisabled: unavailable || soldOut,
-    ctaLabel: soldOut
+    ctaLabel: closed
+      ? "Registration closed"
+      : soldOut
       ? "Sold out"
       : unavailable
         ? "Registration unavailable"

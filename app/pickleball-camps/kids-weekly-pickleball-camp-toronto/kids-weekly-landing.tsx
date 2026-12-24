@@ -39,7 +39,7 @@ const experienceSteps = [
 ]
 
 const faqs = [
-  ["Which program should my child join?", "All three are the same All Skill Levels program, and complete beginners are welcome. Pick the night and club that suit your week: Mondays or Thursdays at The JAR in Toronto, or Tuesdays at The Picklr Toronto West in Etobicoke."],
+  ["Which program should my child join?", "Both are the same All Skill Levels program, and complete beginners are welcome. Pick Mondays or Thursdays at The JAR in Toronto."],
   ["What do they need to bring?", "Indoor court shoes, a water bottle, and a paddle if they have one. We keep loaner paddles and balls at the club."],
   ["What if my child misses a week?", "Each session stands on its own, so your child can join back in the following week."],
   ["Can siblings or friends register together?", "Yes. Add siblings joining the same program in one checkout. Friends can register separately and email us their names — we'll group them where the skill match works."],
@@ -127,11 +127,11 @@ export function KidsWeeklyLanding({ programs, defaultKey, heroImageUrl = KIDS_WE
             <div className={styles.heroCopy}>
               <span className={styles.eyebrow}>Ages 9–17 · Winter 2027</span>
               <h1>Kids Weekly Pickleball Camp</h1>
-              <p>Kids learn real pickleball skills and put them straight into games. Pro-led coaching every week in Toronto and Etobicoke — a great way to stay active with friends through the winter.</p>
+              <p>Kids learn real pickleball skills and put them straight into games. Pro-led coaching every week in Toronto — a great way to stay active with friends through the winter.</p>
               <div className={styles.heroPills}>
                 <span><Users size={15} aria-hidden="true" />Ages 9–17</span>
                 <span><CalendarDays size={15} aria-hidden="true" />{sessionRange} Weekly Sessions</span>
-                <span><MapPin size={15} aria-hidden="true" />Toronto &amp; Etobicoke</span>
+                <span><MapPin size={15} aria-hidden="true" />Toronto</span>
               </div>
             </div>
 
@@ -170,7 +170,7 @@ export function KidsWeeklyLanding({ programs, defaultKey, heroImageUrl = KIDS_WE
         </section>
 
         <section id="programs" className={styles.programs}>
-          <div className={styles.sectionIntro}><h2>Choose Your Program</h2><p>Three weekly options for ages 9 to 17 at two clubs. Pick the night and location that fit your week.</p></div>
+          <div className={styles.sectionIntro}><h2>Choose Your Program</h2><p>Two weekly options for ages 9 to 17 at The JAR. Pick the night that fits your week.</p></div>
           <div className={styles.programGrid}>{programs.map((item) => <ProgramCard key={item.key} program={item} onChoose={() => selectProgram(item.key, true)} />)}</div>
         </section>
 
@@ -189,7 +189,7 @@ export function KidsWeeklyLanding({ programs, defaultKey, heroImageUrl = KIDS_WE
 
         <section className={styles.closingCta}>
           <Image src="/images/kids-weekly/kids-camp-joey.jpg" alt="" fill sizes="100vw" />
-          <div><h2>Give Them A Game They&apos;ll Keep Playing</h2><p>Total capacity: {totalCapacity} children across all three programs. Registration closes when the courts are full.</p><Link href={`?${searchParams.toString()}#book`}>Book Now <ArrowRight size={17} aria-hidden="true" /></Link></div>
+          <div><h2>Give Them A Game They&apos;ll Keep Playing</h2><p>Total capacity: {totalCapacity} children across both programs. Registration closes when the courts are full.</p><Link href={`?${searchParams.toString()}#book`}>Book Now <ArrowRight size={17} aria-hidden="true" /></Link></div>
         </section>
       </main>
     </div>
