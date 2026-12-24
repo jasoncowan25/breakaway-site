@@ -8,6 +8,7 @@ import {
   KIDS_WEEKLY_LANDING_PATH,
   KIDS_WEEKLY_PROGRAM_KEYS,
   KIDS_WEEKLY_PROGRAMS,
+  isClosedKidsWeeklyRegistrationSlug,
   buildKidsWeeklyProgram,
   skippedWeeks,
   canRenderKidsWeeklyLanding,
@@ -51,8 +52,8 @@ function camp(overrides = {}) {
   }
 }
 
-test("lists the three winter nights in weekday order with Mondays selected by default", () => {
-  assert.deepEqual(KIDS_WEEKLY_PROGRAM_KEYS, ["jarMon", "picklrTue", "jarThu"])
+test("lists the two open winter nights in weekday order with Mondays selected by default", () => {
+  assert.deepEqual(KIDS_WEEKLY_PROGRAM_KEYS, ["jarMon", "jarThu"])
   assert.equal(KIDS_WEEKLY_DEFAULT_PROGRAM, "jarMon")
 })
 
@@ -74,7 +75,7 @@ test("builds the Monday card at The JAR from its 14 live sessions", () => {
   assert.equal(program.whoFor, "All levels, from complete beginners to experienced players")
 })
 
-test("builds the Tuesday card at The Picklr Toronto West", () => {
+test("retains legacy Tuesday data without allowing sales", () => {
   const program = buildKidsWeeklyProgram("picklrTue", camp({
     slug: KIDS_WEEKLY_PROGRAMS.picklrTue.slug,
     basePriceCents: 52000,
@@ -89,7 +90,11 @@ test("builds the Tuesday card at The Picklr Toronto West", () => {
   assert.equal(program.venue, "The Picklr Toronto West")
   assert.equal(program.city, "Etobicoke, ON")
   assert.equal(program.dateLabel, "January 5 – April 6, 2027")
-  assert.equal(program.ctaLabel, "Book Tuesdays")
+  assert.equal(program.ctaLabel, "Registration closed")
+  assert.equal(program.ctaDisabled, true)
+  assert.equal(isClosedKidsWeeklyRegistrationSlug(KIDS_WEEKLY_PROGRAMS.picklrTue.slug), true)
+  assert.equal(isClosedKidsWeeklyRegistrationSlug(KIDS_WEEKLY_PROGRAMS.jarMon.slug), false)
+  assert.equal(isClosedKidsWeeklyRegistrationSlug(KIDS_WEEKLY_PROGRAMS.jarThu.slug), false)
   assert.equal(program.skippedLabel, "Mar 16")
   assert.ok(program.includes.includes("No class Mar 16"))
 })
@@ -124,13 +129,14 @@ test("routes each current weekly camp to its selected program on the shared land
   for (const key of KIDS_WEEKLY_PROGRAM_KEYS) {
     assert.equal(kidsWeeklyLandingPathForCamp(KIDS_WEEKLY_PROGRAMS[key].slug), `${KIDS_WEEKLY_LANDING_PATH}?program=${key}`)
   }
+  assert.equal(kidsWeeklyLandingPathForCamp(KIDS_WEEKLY_PROGRAMS.picklrTue.slug), KIDS_WEEKLY_LANDING_PATH)
   assert.equal(kidsWeeklyLandingPathForCamp("toronto-kids-weekly-experienced-sep-7-2026"), KIDS_WEEKLY_LANDING_PATH)
   assert.equal(kidsWeeklyLandingPathForCamp("toronto-intermediate-intensive"), null)
 })
 
 test("unknown or missing program selections safely use Monday", () => {
   for (const key of KIDS_WEEKLY_PROGRAM_KEYS) assert.equal(kidsWeeklyProgramKey(key), key)
-  for (const value of [null, undefined, "", "unknown", "__proto__"]) {
+  for (const value of [null, undefined, "", "unknown", "__proto__", "picklrTue"]) {
     assert.equal(kidsWeeklyProgramKey(value), KIDS_WEEKLY_DEFAULT_PROGRAM)
   }
 })
@@ -165,6 +171,7 @@ test("keeps weekly child camps out of standalone camp listings", () => {
   for (const key of KIDS_WEEKLY_PROGRAM_KEYS) {
     assert.equal(shouldListKidsWeeklyCampAsStandalone(KIDS_WEEKLY_PROGRAMS[key].slug), false)
   }
+  assert.equal(shouldListKidsWeeklyCampAsStandalone(KIDS_WEEKLY_PROGRAMS.picklrTue.slug), false)
   assert.equal(shouldListKidsWeeklyCampAsStandalone("toronto-intermediate-intensive"), true)
 })
 
@@ -219,6 +226,6 @@ test("program camps are picked out of the full camp list in landing order", () =
   const monday = { slug: KIDS_WEEKLY_PROGRAMS.jarMon.slug }
   assert.deepEqual(
     kidsWeeklyProgramCamps([thursday, { slug: "toronto-intermediate-intensive" }, monday]),
-    [monday, null, thursday],
+    [monday, thursday],
   )
 })

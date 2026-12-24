@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 
 import { fetchPublicCampBySlug, fetchPublicCheckoutLink, type ApiCamp } from "@/lib/breakaway-api"
 import {
@@ -12,7 +12,7 @@ import { resolveCheckoutOffer, type CheckoutOffer } from "@/lib/checkout-offers"
 import { checkoutDayTicket, ticketMoney } from "@/lib/day-tickets"
 import { formatCheckoutCampSchedule } from "@/lib/session-time"
 import { campVenueDetails } from "@/lib/camp-venue"
-import { KIDS_WEEKLY_DEFAULT_HERO_IMAGE, publicCampImageUrl } from "@/lib/kids-weekly-camp"
+import { KIDS_WEEKLY_DEFAULT_HERO_IMAGE, KIDS_WEEKLY_LANDING_PATH, isClosedKidsWeeklyRegistrationSlug, publicCampImageUrl } from "@/lib/kids-weekly-camp"
 
 import { CheckoutClient, type CheckoutCampView } from "./checkout-client"
 import "@/styles/tokens.css"
@@ -244,6 +244,8 @@ export default async function CheckoutPage({ params, searchParams }: PageProps) 
     params,
     searchParams ?? Promise.resolve({} as { preview?: string; offer?: string; day?: string }),
   ])
+  // Old public Tuesday checkout URLs must never show a purchasable registration.
+  if (isClosedKidsWeeklyRegistrationSlug(slug)) redirect(KIDS_WEEKLY_LANDING_PATH)
   const preview = canPreview(query.preview)
   const camp = await fetchPublicCampBySlug(slug, { noStore: true })
 

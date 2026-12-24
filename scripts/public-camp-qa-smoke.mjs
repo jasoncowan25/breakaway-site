@@ -166,15 +166,24 @@ try {
     pass(`${width}px completed adult pages: no scarcity/payment links, preserved facts, recap/upcoming paths`)
   }
 
+  const weekly = "/pickleball-camps/kids-weekly-pickleball-camp-toronto"
   await goto("/pickleball-camps/etobicoke-kids-weekly-pickleball-camp-jan-5-2027")
-  await page.getByRole("tab", { selected: true }).filter({ hasText: "Tuesdays" }).waitFor()
-  await page.locator("#book").getByRole("link", { name: "Book Tuesdays", exact: true }).click()
-  await page.locator(".total-row .v").filter({ hasText: "$587.60" }).waitFor()
-  await page.getByRole("button", { name: /Add another/ }).click()
-  await page.locator(".total-row .v").filter({ hasText: "$1,175.20" }).waitFor()
-  await page.getByRole("link", { name: "Back to camp", exact: true }).click()
-  await page.getByRole("tab", { selected: true }).filter({ hasText: "Tuesdays" }).waitFor()
-  pass("Prior kids Tuesday checkout/return and sibling totals remain correct")
+  await page.getByRole("tab", { selected: true }).filter({ hasText: "Mondays" }).waitFor()
+  assert.equal(await page.getByRole("tab").filter({ hasText: "Tuesdays" }).count(), 0)
+  assert.equal(await page.getByRole("tab").filter({ hasText: "Thursdays" }).count(), 1)
+
+  await goto("/checkout/etobicoke-kids-weekly-pickleball-camp-jan-5-2027")
+  await page.waitForURL("**" + weekly)
+  await page.getByRole("tab").filter({ hasText: "Mondays" }).waitFor()
+  assert.equal(await page.getByRole("button", { name: "Continue to Payment" }).count(), 0)
+  for (const day of ["Mondays", "Thursdays"]) {
+    await page.getByRole("tab").filter({ hasText: day }).click()
+    await page.locator("#book").getByRole("link", { name: "Book " + day, exact: true }).click()
+    await page.getByRole("button", { name: "Continue to Payment" }).waitFor()
+    await page.getByRole("link", { name: "Back to camp", exact: true }).click()
+    await page.getByRole("tab", { selected: true }).filter({ hasText: day }).waitFor()
+  }
+  pass("Closed Tuesday checkout redirects; Monday and Thursday remain bookable")
   assert.deepEqual(errors, [])
   assert.deepEqual(writes, [])
   pass("No unexpected runtime errors, external writes or form submissions")
