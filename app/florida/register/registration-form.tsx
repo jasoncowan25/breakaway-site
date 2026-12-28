@@ -14,6 +14,7 @@ import {
   BLOCK_NIGHTS,
   BLOCK_RATE_CENTS,
   NIGHTLY_RATE_CENTS,
+  FEE_CENTS,
   REFUND_DEADLINE,
   RESORT_FEE_CENTS,
   ROOM_RATE_CENTS,
@@ -361,12 +362,12 @@ function PaymentFields({
 function PanelHead() {
   return (
     <div className="panel-head">
-      <span className="eyebrow">Early bird registration</span>
+      <span className="eyebrow">Registration</span>
       <h1 className="camp-title">Breakaway Florida 2027</h1>
       <div className={r.promo}>
         <span className={r.promoItem}>
           <Icon name="cal" size={16} />
-          Early bird pricing until December&nbsp;27
+          Early bird pricing ended December&nbsp;27
         </span>
         <span className={r.promoItem}>
           <Icon name="users" size={16} />
@@ -744,7 +745,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                           <span className={`${r.pill} ${r.pillNow}`}>Due now</span>
                         </div>
                         <p className={r.costAmount}>
-                          $700 CAD <span>+ HST</span>
+                          ${FEE_CENTS / 100} CAD <span>+ HST</span>
                         </p>
                         <p className={r.fact}>
                           <Icon name="check" size={15} strokeWidth={3} />

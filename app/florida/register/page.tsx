@@ -7,7 +7,7 @@ import "@/styles/checkout.css"
 import "@/styles/checkout-integration.css"
 
 /*
- * Private early bird registration page, laid out like the camp checkout.
+ * Private registration page, laid out like the camp checkout.
  * Shared by link with select players: not linked from /florida or anywhere
  * else on the site, kept out of the sitemap, and marked noindex. The sales
  * story lives on /florida; this page is prices, policies and the form.
@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Register | Breakaway Florida 2027",
-  description: "Early bird registration for Breakaway Florida 2027, March 21–26, 2027 in Fort Lauderdale (check in March 21, pickleball March 22–26).",
+  description: "Registration for Breakaway Florida 2027, March 21–26, 2027 in Fort Lauderdale (check in March 21, pickleball March 22–26).",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 }
 

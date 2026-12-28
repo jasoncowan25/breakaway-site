@@ -260,7 +260,7 @@ const FAQ: { question: string; answer: string; withEmail?: boolean }[] = [
   {
     question: "When do I need to register by?",
     answer:
-      "Early bird registration closes December 27, 2026. Register your interest for pricing and a link to sign up. Payment secures your pickleball spot.",
+      "Early bird registration closed December 27, 2026. Register your interest for pricing and a link to sign up. Payment secures your pickleball spot.",
   },
   {
     question: "Can I come for only some of the days?",

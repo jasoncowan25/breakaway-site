@@ -7,7 +7,7 @@
 
 export const TRIP = "florida-2027" as const
 
-export const FEE_CENTS = 70_000
+export const FEE_CENTS = 75_000
 export const HST_RATE = 0.13
 export const HST_CENTS = Math.round(FEE_CENTS * HST_RATE)
 export const TOTAL_TODAY_CENTS = FEE_CENTS + HST_CENTS

@@ -133,7 +133,7 @@ export function ConfirmedClient() {
       </div>
 
       <div className="success-camp">
-        <span className="eb">Early bird registration</span>
+        <span className="eb">{reg.subtotalCents === 70_000 ? "Early bird registration" : "Registration"}</span>
         <div className="nm">Breakaway Florida 2027</div>
         <div className="wc">March 21–26, 2027 · Marriott Harbor Beach, Fort Lauderdale</div>
         <div className="wc">Check in Sunday, March 21 · Pickleball March 22–26 · Check out Friday, March 26</div>
@@ -175,7 +175,7 @@ export function ConfirmedClient() {
           <div className="an-copy">
             <div className="an-h">What happens next</div>
             <ol className={r.next}>
-              <li>We confirm the trip after early bird registration closes on December 27.</li>
+              <li>We will send trip confirmation separately.</li>
               {atMarriott ? (
                 <li>
                   {sharing
