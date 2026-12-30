@@ -13,6 +13,9 @@ import {
   BLOCK_CHECK_OUT,
   BLOCK_NIGHTS,
   BLOCK_RATE_CENTS,
+  DOUBLE_BLOCK_RATE_CENTS,
+  DOUBLE_NIGHTLY_RATE_CENTS,
+  DOUBLE_ROOM_RATE_CENTS,
   NIGHTLY_RATE_CENTS,
   FEE_CENTS,
   REFUND_DEADLINE,
@@ -366,10 +369,6 @@ function PanelHead() {
       <h1 className="camp-title">Breakaway Florida 2027</h1>
       <div className={r.promo}>
         <span className={r.promoItem}>
-          <Icon name="cal" size={16} />
-          Early bird pricing ended December&nbsp;27
-        </span>
-        <span className={r.promoItem}>
           <Icon name="users" size={16} />
           Limited spots
         </span>
@@ -673,7 +672,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
   /* Hotel wording for the room recap. */
   const hotelAmount =
     f.room === "own"
-      ? `${money(BLOCK_RATE_CENTS)} USD + tax`
+      ? `${money(f.preference === "two_beds" ? DOUBLE_BLOCK_RATE_CENTS : BLOCK_RATE_CENTS)} USD + tax (estimate)`
       : f.room === "shared"
         ? `${money(SHARED_RATE_CENTS)} USD + tax`
         : f.room === "elsewhere"
@@ -833,7 +832,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                               checked={f.room === "own"}
                               onSelect={() => set("room", "own")}
                               title="Own room"
-                              price={`${money(BLOCK_RATE_CENTS)} USD`}
+                              price={`From ${money(BLOCK_RATE_CENTS)} USD`}
                               sub={`${BLOCK_NIGHTS} nights · per room, plus tax`}
                             />
                             <OptionCard
@@ -842,7 +841,7 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                               onSelect={() => set("room", "shared")}
                               title="Shared room"
                               price={`${money(SHARED_RATE_CENTS)} USD`}
-                              sub={`${BLOCK_NIGHTS} nights · per person, plus tax`}
+                              sub={`${BLOCK_NIGHTS} nights · per person sharing a double, plus tax`}
                             />
                             <OptionCard
                               name="room"
@@ -856,8 +855,9 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                           <FieldError id="fl-room" message={errors.room} />
                         </fieldset>
                         <p className={r.rate}>
-                          Group rate, March 21–26, 2027: {money(ROOM_RATE_CENTS)} room + {money(RESORT_FEE_CENTS)} resort
-                          fee = <b>{money(NIGHTLY_RATE_CENTS)} USD per night, plus tax</b>.
+                          Estimated group rates, March 21–26, 2027: standard room {money(ROOM_RATE_CENTS)} + {money(RESORT_FEE_CENTS)} resort
+                          fee = <b>{money(NIGHTLY_RATE_CENTS)} USD/night</b>; double room {money(DOUBLE_ROOM_RATE_CENTS)} + {money(RESORT_FEE_CENTS)} resort fee
+                          = <b>{money(DOUBLE_NIGHTLY_RATE_CENTS)} USD/night</b>. Both plus tax, subject to room availability and Marriott confirmation.
                         </p>
                         <p className={r.fact}>
                           <Icon name="check" size={15} strokeWidth={3} />
