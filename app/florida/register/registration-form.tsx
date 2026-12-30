@@ -1026,19 +1026,13 @@ export function RegistrationForm({ closed }: { closed: boolean }) {
                     </div>
                   ) : (
                     <div className="step-body">
-                      <div className="substep">
-                        <div className="field-row">
-                          {input("firstName", "First name", { autoComplete: "given-name" })}
-                          {input("lastName", "Last name", { autoComplete: "family-name" })}
-                        </div>
-                        <div className="field-row">
-                          {input("email", "Email", { type: "email", autoComplete: "email", inputMode: "email" })}
-                          {input("phone", "Phone", { type: "tel", autoComplete: "tel", inputMode: "tel", placeholder: PHONE_PLACEHOLDER })}
-                        </div>
-                        <div className="field-row">
-                          {input("city", "City", { autoComplete: "address-level2" })}
-                          {input("region", "Province / State", { autoComplete: "address-level1" })}
-                        </div>
+                      <div className={r.contactFields}>
+                        {input("firstName", "First name", { autoComplete: "given-name" })}
+                        {input("lastName", "Last name", { autoComplete: "family-name" })}
+                        {input("email", "Email", { type: "email", autoComplete: "email", inputMode: "email" })}
+                        {input("phone", "Phone", { type: "tel", autoComplete: "tel", inputMode: "tel", placeholder: PHONE_PLACEHOLDER })}
+                        {input("city", "City", { autoComplete: "address-level2" })}
+                        {input("region", "Province / State", { autoComplete: "address-level1" })}
                       </div>
 
                       <div className="substep">

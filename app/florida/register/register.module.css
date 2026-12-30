@@ -391,6 +391,24 @@
 
 /* ── Form bits ─────────────────────────────────────────────── */
 
+/* One grid owns spacing for all six contact fields on every viewport. */
+.contactFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 14px;
+}
+
+:global(.co-scope) .contactFields > :global(.field) {
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .contactFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .req {
   margin-left: 2px;
   color: var(--danger);
