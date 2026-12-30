@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { REGISTRATION_CLOSES_AT } from "./pricing"
+import { FLORIDA_REGISTRATION_SHARE_METADATA } from "./share-metadata"
 import { RegistrationForm } from "./registration-form"
 import "@/styles/tokens.css"
 import "@/styles/checkout.css"
@@ -17,6 +18,7 @@ export const dynamic = "force-dynamic"
 export const metadata: Metadata = {
   title: "Register | Breakaway Florida 2027",
   description: "Registration for Breakaway Florida 2027, March 21–26, 2027 in Fort Lauderdale (check in March 21, pickleball March 22–26).",
+  ...FLORIDA_REGISTRATION_SHARE_METADATA,
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 }
 
