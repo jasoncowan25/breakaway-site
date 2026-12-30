@@ -421,7 +421,7 @@ function Closed() {
           <div className="panel">
             <PanelHead />
             <div className="panel-body">
-              <h2 className="sec-title">Early bird registration has closed.</h2>
+              <h2 className="sec-title">Registration has closed.</h2>
               <p className={r.closedP}>
                 Still want to join? Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>{" "}and we&apos;ll help.
               </p>

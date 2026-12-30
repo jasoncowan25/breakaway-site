@@ -12,8 +12,8 @@ export const HST_RATE = 0.13
 export const HST_CENTS = Math.round(FEE_CENTS * HST_RATE)
 export const TOTAL_TODAY_CENTS = FEE_CENTS + HST_CENTS
 
-/** End of day December 27, 2026 in Toronto (EST, UTC−5). */
-export const REGISTRATION_CLOSES_AT = Date.parse("2026-12-28T05:00:00.000Z")
+/** Regular registration closes when the trip starts (Toronto midnight, EDT). */
+export const REGISTRATION_CLOSES_AT = Date.parse("2027-03-21T04:00:00.000Z")
 export const REFUND_DEADLINE = "January 27, 2027"
 export const NON_REFUNDABLE_FROM = "January 28, 2027"
 
