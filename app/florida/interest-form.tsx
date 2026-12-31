@@ -50,9 +50,13 @@ export function InterestForm() {
     const firstName = get("firstName")
     const email = get("email")
 
-    // Bots fill every field; people never see this one.
-    if (get("company")) {
-      setDone({ firstName, email, level })
+    // A hidden anti-spam field can also be filled by browser autofill. Never
+    // claim success without submitting; clear the trap and let people retry
+    // without losing any of their visible form details.
+    if (get("florida_validation_field")) {
+      const trap = form.elements.namedItem("florida_validation_field")
+      if (trap instanceof HTMLInputElement) trap.value = ""
+      setStatus("error")
       return
     }
 
@@ -162,8 +166,8 @@ export function InterestForm() {
 
       <div className={s.honeypot} aria-hidden="true">
         <label>
-          Company
-          <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+          Leave this field empty
+          <input type="text" name="florida_validation_field" tabIndex={-1} autoComplete="off" data-1p-ignore="true" data-lpignore="true" />
         </label>
       </div>
 
